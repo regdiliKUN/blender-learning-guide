@@ -118,11 +118,11 @@ def main():
             "modifier_types": 8, "property_owner_pairs": 14,
             "scope": "source/data audit; not live RNA or UI evidence",
             "evidence": "debug-evidence/"},
-        "real_blender_rna_3_6_23": "BLOCKED / NOT RUN: no usable runtime after ordinary extraction PermissionError",
-        "real_blender_rna_4_2_0": "BLOCKED / NOT RUN: no usable runtime after ordinary extraction PermissionError",
-        "real_blender_zip_install": "BLOCKED / NOT RUN: no usable runtime",
-        "interactive_ui": "BLOCKED / NOT RUN: no usable runtime",
-        "real_test_script_review": "Static review and Python 3.10 syntax only; no real execution",
+        # Recorded by hand from the 0.1.4 VM session; see VALIDATION.md.
+        "real_blender_rna_5_2_2": "PASS (tests/test_blender.py, isolated factory startup)",
+        "real_blender_zip_install_5_2_2": "PASS (tests/test_install_blender.py, two enable/disable cycles)",
+        "interactive_ui_5_2_2": "PASS (panel, folding, hover, search, Ctrl+F1, right-click; Mesa llvmpipe in a VM)",
+        "real_blender_3_6_to_4_x": "NOT RUN for 0.1.4",
     }
     report.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(record, ensure_ascii=False, indent=2))
