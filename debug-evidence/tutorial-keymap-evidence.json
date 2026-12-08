@@ -1,0 +1,578 @@
+[
+  {
+    "version": "3.6",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 409,
+    "text": "            (\n                \"mesh.select_mode\",\n                {\"type\": NUMBERS_1[i], \"value\": 'PRESS', **key_expand, **key_extend},\n                {\"properties\": [*prop_extend, *prop_expand, (\"type\", e)]}\n            )\n            for key_expand, prop_expand in (({}, ()), ({\"ctrl\": True}, ((\"use_expand\", True),)))"
+  },
+  {
+    "version": "3.6",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 433,
+    "text": "            # Hack to prevent fall-through, when sync select isn't enabled (and the island button isn't visible).\n            (\"mesh.select_mode\", {\"type\": 'FOUR', \"value\": 'PRESS'}, None),\n            *((\"uv.select_mode\", {\"type\": NUMBERS_1[i], \"value\": 'PRESS'},\n               {\"properties\": [(\"type\", e)]})\n              for i, e in enumerate(('VERTEX', 'EDGE', 'FACE', 'ISLAND')))\n        ]"
+  },
+  {
+    "version": "3.6",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 909,
+    "text": "        # Keyframes and drivers\n        (\"anim.keyframe_insert_button\", {\"type\": 'I', \"value\": 'PRESS'},\n         {\"properties\": [(\"all\", True)]}),\n        (\"anim.keyframe_delete_button\", {\"type\": 'I', \"value\": 'PRESS', \"alt\": True},\n         {\"properties\": [(\"all\", True)]}),\n        (\"anim.keyframe_clear_button\", {\"type\": 'I', \"value\": 'PRESS', \"shift\": True, \"alt\": True},"
+  },
+  {
+    "version": "3.6",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 977,
+    "text": "        (\"mask.handle_type_set\", {\"type\": 'V', \"value\": 'PRESS'}, None),\n        (\"mask.normals_make_consistent\",\n         {\"type\": 'N', \"value\": 'PRESS', \"ctrl\" if params.legacy else \"shift\": True}, None),\n        (\"mask.parent_set\", {\"type\": 'P', \"value\": 'PRESS', \"ctrl\": True}, None),\n        (\"mask.parent_clear\", {\"type\": 'P', \"value\": 'PRESS', \"alt\": True}, None),\n        (\"mask.shape_key_insert\", {\"type\": 'I', \"value\": 'PRESS'}, None),"
+  },
+  {
+    "version": "3.6",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 1195,
+    "text": "        (\"outliner.keyingset_remove_selected\", {\"type\": 'K', \"value\": 'PRESS', \"alt\": True}, None),\n        (\"anim.keyframe_insert\", {\"type\": 'I', \"value\": 'PRESS'}, None),\n        (\"anim.keyframe_delete\", {\"type\": 'I', \"value\": 'PRESS', \"alt\": True}, None),\n        (\"outliner.drivers_add_selected\", {\"type\": 'D', \"value\": 'PRESS', \"ctrl\": True}, None),\n        (\"outliner.drivers_delete_selected\", {\"type\": 'D', \"value\": 'PRESS', \"ctrl\": True, \"alt\": True}, None),\n        (\"outliner.collection_new\", {\"type\": 'C', \"value\": 'PRESS'}, None),"
+  },
+  {
+    "version": "3.6",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 3411,
+    "text": "            items.append(\n                (\"screen.animation_play\", {\"type\": 'SPACE', \"value\": 'PRESS', \"shift\": True}, None),\n            )\n        elif params.spacebar_action == 'PLAY':\n            items.append(\n                (\"screen.animation_play\", {\"type\": 'SPACE', \"value\": 'PRESS'}, None),"
+  },
+  {
+    "version": "3.6",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 3415,
+    "text": "            items.append(\n                (\"screen.animation_play\", {\"type\": 'SPACE', \"value\": 'PRESS'}, None),\n            )\n        else:\n            assert False\n"
+  },
+  {
+    "version": "3.6",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 3421,
+    "text": "        items.extend([\n            (\"screen.animation_play\", {\"type\": 'SPACE', \"value\": 'PRESS', \"shift\": True, \"ctrl\": True},\n             {\"properties\": [(\"reverse\", True)]}),\n        ])\n    else:\n        # Old playback"
+  },
+  {
+    "version": "3.6",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 3435,
+    "text": "             {\"properties\": [(\"end\", False)]}),\n            (\"screen.animation_play\", {\"type\": 'A', \"value\": 'PRESS', \"alt\": True}, None),\n            (\"screen.animation_play\", {\"type\": 'A', \"value\": 'PRESS', \"shift\": True, \"alt\": True},\n             {\"properties\": [(\"reverse\", True)]}),\n        ])\n"
+  },
+  {
+    "version": "3.6",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 3436,
+    "text": "            (\"screen.animation_play\", {\"type\": 'A', \"value\": 'PRESS', \"alt\": True}, None),\n            (\"screen.animation_play\", {\"type\": 'A', \"value\": 'PRESS', \"shift\": True, \"alt\": True},\n             {\"properties\": [(\"reverse\", True)]}),\n        ])\n\n    items.extend(["
+  },
+  {
+    "version": "3.6",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 3442,
+    "text": "        (\"screen.animation_cancel\", {\"type\": 'ESC', \"value\": 'PRESS'}, None),\n        (\"screen.animation_play\", {\"type\": 'MEDIA_PLAY', \"value\": 'PRESS'}, None),\n        (\"screen.animation_cancel\", {\"type\": 'MEDIA_STOP', \"value\": 'PRESS'}, None),\n    ])\n\n    return keymap"
+  },
+  {
+    "version": "3.6",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 4572,
+    "text": "        (\"transform.bbone_resize\", {\"type\": 'S', \"value\": 'PRESS', \"ctrl\": True, \"alt\": True}, None),\n        (\"anim.keyframe_insert_menu\", {\"type\": 'I', \"value\": 'PRESS'}, None),\n        (\"anim.keyframe_delete_v3d\", {\"type\": 'I', \"value\": 'PRESS', \"alt\": True}, None),\n        (\"anim.keying_set_active_set\", {\"type\": 'I', \"value\": 'PRESS', \"shift\": True, \"ctrl\": True, \"alt\": True}, None),\n        (\"pose.push\", {\"type\": 'E', \"value\": 'PRESS', \"ctrl\": True}, None),\n        (\"pose.relax\", {\"type\": 'E', \"value\": 'PRESS', \"alt\": True}, None),"
+  },
+  {
+    "version": "3.6",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 4635,
+    "text": "         {\"properties\": [(\"data_path\", 'tool_settings.use_transform_data_origin')]}),\n        (\"anim.keyframe_insert_menu\", {\"type\": 'I', \"value\": 'PRESS'}, None),\n        (\"anim.keyframe_delete_v3d\", {\"type\": 'I', \"value\": 'PRESS', \"alt\": True}, None),\n        (\"anim.keying_set_active_set\", {\"type\": 'I', \"value\": 'PRESS', \"shift\": True, \"ctrl\": True, \"alt\": True}, None),\n        (\"collection.create\", {\"type\": 'G', \"value\": 'PRESS', \"ctrl\": True}, None),\n        (\"collection.objects_remove\", {\"type\": 'G', \"value\": 'PRESS', \"ctrl\": True, \"alt\": True}, None),"
+  },
+  {
+    "version": "3.6",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 4749,
+    "text": "        *_template_items_hide_reveal_actions(\"curve.hide\", \"curve.reveal\"),\n        (\"curve.normals_make_consistent\",\n         {\"type\": 'N', \"value\": 'PRESS', \"ctrl\" if params.legacy else \"shift\": True}, None),\n        (\"object.vertex_parent_set\", {\"type\": 'P', \"value\": 'PRESS', \"ctrl\": True}, None),\n        op_menu(\"VIEW3D_MT_hook\", {\"type\": 'H', \"value\": 'PRESS', \"ctrl\": True}),\n        *_template_items_proportional_editing("
+  },
+  {
+    "version": "3.6",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 5193,
+    "text": "        # Mask\n        (\"paint.mask_flood_fill\", {\"type\": 'M', \"value\": 'PRESS', \"alt\": True},\n         {\"properties\": [(\"mode\", 'VALUE'), (\"value\", 0.0)]}),\n        (\"paint.mask_flood_fill\", {\"type\": 'I', \"value\": 'PRESS', \"ctrl\": True},\n         {\"properties\": [(\"mode\", 'INVERT')]}),\n        (\"paint.mask_box_gesture\", {\"type\": 'B', \"value\": 'PRESS'},"
+  },
+  {
+    "version": "3.6",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 5195,
+    "text": "         {\"properties\": [(\"mode\", 'VALUE'), (\"value\", 0.0)]}),\n        (\"paint.mask_flood_fill\", {\"type\": 'I', \"value\": 'PRESS', \"ctrl\": True},\n         {\"properties\": [(\"mode\", 'INVERT')]}),\n        (\"paint.mask_box_gesture\", {\"type\": 'B', \"value\": 'PRESS'},\n         {\"properties\": [(\"mode\", 'VALUE'), (\"value\", 0.0)]}),\n        (\"paint.mask_lasso_gesture\", {\"type\": 'LEFTMOUSE', \"value\": 'PRESS', \"shift\": True, \"ctrl\": True}, None),"
+  },
+  {
+    "version": "3.6",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 5203,
+    "text": "        # Dynamic topology\n        (\"sculpt.dynamic_topology_toggle\", {\"type\": 'D', \"value\": 'PRESS', \"ctrl\": True}, None),\n        (\"sculpt.dyntopo_detail_size_edit\", {\"type\": 'R', \"value\": 'PRESS'}, None),\n        (\"sculpt.set_detail_size\", {\"type\": 'D', \"value\": 'PRESS', \"shift\": True, \"alt\": True}, None),\n        # Remesh\n        (\"object.voxel_remesh\", {\"type\": 'R', \"value\": 'PRESS', \"ctrl\": True}, None),"
+  },
+  {
+    "version": "3.6",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 5207,
+    "text": "        # Remesh\n        (\"object.voxel_remesh\", {\"type\": 'R', \"value\": 'PRESS', \"ctrl\": True}, None),\n        (\"object.voxel_size_edit\", {\"type\": 'R', \"value\": 'PRESS'}, None),\n        (\"object.quadriflow_remesh\", {\"type\": 'R', \"value\": 'PRESS', \"ctrl\": True, \"alt\": True}, None),\n        # Color\n        (\"sculpt.sample_color\", {\"type\": 'S', \"value\": 'PRESS'}, None),"
+  },
+  {
+    "version": "3.6",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 5339,
+    "text": "        # Tools.\n        (\"mesh.normals_make_consistent\", {\"type\": 'N', \"value\": 'PRESS', \"ctrl\" if params.legacy else \"shift\": True},\n         {\"properties\": [(\"inside\", False)]}),\n        (\"mesh.normals_make_consistent\", {\"type\": 'N', \"value\": 'PRESS', \"shift\": True, \"ctrl\": True},\n         {\"properties\": [(\"inside\", True)]}),\n        op_tool_optional("
+  },
+  {
+    "version": "3.6",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 5341,
+    "text": "         {\"properties\": [(\"inside\", False)]}),\n        (\"mesh.normals_make_consistent\", {\"type\": 'N', \"value\": 'PRESS', \"shift\": True, \"ctrl\": True},\n         {\"properties\": [(\"inside\", True)]}),\n        op_tool_optional(\n            (\"view3d.edit_mesh_extrude_move_normal\", {\"type\": 'E', \"value\": 'PRESS'}, None),\n            (op_tool_cycle, \"builtin.extrude_region\"), params),"
+  },
+  {
+    "version": "3.6",
+    "file": "startup/bl_ui/properties_render.py",
+    "line": 46,
+    "text": "\nclass RENDER_PT_color_management(RenderButtonsPanel, Panel):\n    bl_label = \"Color Management\"\n    bl_options = {'DEFAULT_CLOSED'}\n    bl_order = 100\n    COMPAT_ENGINES = {"
+  },
+  {
+    "version": "3.6",
+    "file": "startup/bl_ui/properties_render.py",
+    "line": 84,
+    "text": "\nclass RENDER_PT_color_management_curves(RenderButtonsPanel, Panel):\n    bl_label = \"Use Curves\"\n    bl_parent_id = \"RENDER_PT_color_management\"\n    bl_options = {'DEFAULT_CLOSED'}\n    COMPAT_ENGINES = {"
+  },
+  {
+    "version": "3.6",
+    "file": "startup/bl_ui/properties_render.py",
+    "line": 86,
+    "text": "    bl_label = \"Use Curves\"\n    bl_parent_id = \"RENDER_PT_color_management\"\n    bl_options = {'DEFAULT_CLOSED'}\n    COMPAT_ENGINES = {\n        'BLENDER_RENDER',\n        'BLENDER_EEVEE',"
+  },
+  {
+    "version": "3.6",
+    "file": "startup/bl_ui/properties_render.py",
+    "line": 918,
+    "text": "    RENDER_PT_opengl_film,\n    RENDER_PT_color_management,\n    RENDER_PT_color_management_curves,\n    RENDER_PT_simplify,\n    RENDER_PT_simplify_viewport,\n    RENDER_PT_simplify_render,"
+  },
+  {
+    "version": "3.6",
+    "file": "startup/bl_ui/properties_render.py",
+    "line": 919,
+    "text": "    RENDER_PT_color_management,\n    RENDER_PT_color_management_curves,\n    RENDER_PT_simplify,\n    RENDER_PT_simplify_viewport,\n    RENDER_PT_simplify_render,\n    RENDER_PT_simplify_greasepencil,"
+  },
+  {
+    "version": "3.6",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 156,
+    "text": "            elif mode_string == 'SCULPT':\n                row.popover(panel=\"VIEW3D_PT_sculpt_symmetry_for_topbar\", text=\"\")\n            elif mode_string == 'PAINT_VERTEX':\n                row.popover(panel=\"VIEW3D_PT_tools_vertexpaint_symmetry_for_topbar\", text=\"\")\n        elif mode_string == 'SCULPT_CURVES':\n            _row, sub = row_for_mirror()"
+  },
+  {
+    "version": "3.6",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 1263,
+    "text": "\n        layout.operator(\"screen.animation_play\", text=\"Play Animation\")\n\n        layout.separator()\n\n        layout.operator("
+  },
+  {
+    "version": "3.6",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 2488,
+    "text": "\n        layout.operator(\"anim.keyframe_insert_menu\", text=\"Insert Keyframe...\")\n        layout.operator(\"anim.keyframe_delete_v3d\", text=\"Delete Keyframes...\")\n        layout.operator(\"anim.keyframe_clear_v3d\", text=\"Clear Keyframes...\")\n        layout.operator(\"anim.keying_set_active_set\", text=\"Change Keying Set...\")\n"
+  },
+  {
+    "version": "3.6",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 2751,
+    "text": "\n        layout.operator(\"anim.keyframe_insert_menu\", text=\"Insert Keyframe...\")\n\n        layout.separator()\n\n        layout.operator_context = 'EXEC_REGION_WIN'"
+  },
+  {
+    "version": "3.6",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 3346,
+    "text": "\n        props = layout.operator(\"paint.mask_flood_fill\", text=\"Invert Mask\")\n        props.mode = 'INVERT'\n\n        props = layout.operator(\"paint.mask_flood_fill\", text=\"Fill Mask\")\n        props.mode = 'VALUE'"
+  },
+  {
+    "version": "3.6",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 3349,
+    "text": "\n        props = layout.operator(\"paint.mask_flood_fill\", text=\"Fill Mask\")\n        props.mode = 'VALUE'\n        props.value = 1\n\n        props = layout.operator(\"paint.mask_flood_fill\", text=\"Clear Mask\")"
+  },
+  {
+    "version": "3.6",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 3353,
+    "text": "\n        props = layout.operator(\"paint.mask_flood_fill\", text=\"Clear Mask\")\n        props.mode = 'VALUE'\n        props.value = 0\n\n        props = layout.operator(\"paint.mask_box_gesture\", text=\"Box Mask\")"
+  },
+  {
+    "version": "3.6",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 3402,
+    "text": "\n        props = layout.operator(\"mesh.paint_mask_extract\", text=\"Mask Extract\")\n\n        layout.separator()\n\n        props = layout.operator(\"mesh.paint_mask_slice\", text=\"Mask Slice\")"
+  },
+  {
+    "version": "3.6",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 3844,
+    "text": "\n        layout.operator(\"anim.keyframe_insert_menu\", text=\"Insert Keyframe...\")\n\n        layout.separator()\n\n        layout.operator(\"pose.copy\", icon='COPYDOWN')"
+  },
+  {
+    "version": "3.6",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 4195,
+    "text": "        layout.operator_context = 'INVOKE_REGION_WIN'\n        layout.operator(\"mesh.select_mode\", text=\"Vertex\", icon='VERTEXSEL').type = 'VERT'\n        layout.operator(\"mesh.select_mode\", text=\"Edge\", icon='EDGESEL').type = 'EDGE'\n        layout.operator(\"mesh.select_mode\", text=\"Face\", icon='FACESEL').type = 'FACE'\n\n"
+  },
+  {
+    "version": "3.6",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 4196,
+    "text": "        layout.operator(\"mesh.select_mode\", text=\"Vertex\", icon='VERTEXSEL').type = 'VERT'\n        layout.operator(\"mesh.select_mode\", text=\"Edge\", icon='EDGESEL').type = 'EDGE'\n        layout.operator(\"mesh.select_mode\", text=\"Face\", icon='FACESEL').type = 'FACE'\n\n\nclass VIEW3D_MT_edit_mesh_extrude(Menu):"
+  },
+  {
+    "version": "3.6",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 4197,
+    "text": "        layout.operator(\"mesh.select_mode\", text=\"Edge\", icon='EDGESEL').type = 'EDGE'\n        layout.operator(\"mesh.select_mode\", text=\"Face\", icon='FACESEL').type = 'FACE'\n\n\nclass VIEW3D_MT_edit_mesh_extrude(Menu):\n    bl_label = \"Extrude\""
+  },
+  {
+    "version": "3.6",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 4494,
+    "text": "        layout.operator(\"mesh.flip_normals\", text=\"Flip\")\n        layout.operator(\"mesh.normals_make_consistent\", text=\"Recalculate Outside\").inside = False\n        layout.operator(\"mesh.normals_make_consistent\", text=\"Recalculate Inside\").inside = True\n\n        layout.separator()\n"
+  },
+  {
+    "version": "3.6",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 4495,
+    "text": "        layout.operator(\"mesh.normals_make_consistent\", text=\"Recalculate Outside\").inside = False\n        layout.operator(\"mesh.normals_make_consistent\", text=\"Recalculate Inside\").inside = True\n\n        layout.separator()\n\n        layout.operator(\"mesh.set_normals_from_faces\", text=\"Set from Faces\")"
+  },
+  {
+    "version": "3.6",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 4712,
+    "text": "                layout.operator_menu_enum(\"curve.handle_type_set\", \"type\")\n                layout.operator(\"curve.normals_make_consistent\")\n\n                layout.separator()\n\n            layout.operator(\"curve.smooth\")"
+  },
+  {
+    "version": "3.6",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 4791,
+    "text": "\n        layout.operator(\"curve.normals_make_consistent\")\n        layout.operator(\"curve.spline_weight_set\")\n        layout.operator(\"curve.radius_set\")\n\n        layout.separator()"
+  },
+  {
+    "version": "3.6",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 5582,
+    "text": "\n        props = pie.operator(\"paint.mask_flood_fill\", text=\"Invert Mask\")\n        props.mode = 'INVERT'\n        props = pie.operator(\"paint.mask_flood_fill\", text=\"Clear Mask\")\n        props.mode = 'VALUE'\n        props.value = 0.0"
+  },
+  {
+    "version": "3.6",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 5584,
+    "text": "        props.mode = 'INVERT'\n        props = pie.operator(\"paint.mask_flood_fill\", text=\"Clear Mask\")\n        props.mode = 'VALUE'\n        props.value = 0.0\n        props = pie.operator(\"sculpt.mask_filter\", text=\"Smooth Mask\")\n        props.filter_type = 'SMOOTH'"
+  },
+  {
+    "version": "4.2",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 501,
+    "text": "            (\n                \"mesh.select_mode\",\n                {\"type\": NUMBERS_1[i], \"value\": 'PRESS', **key_expand, **key_extend},\n                {\"properties\": [*prop_extend, *prop_expand, (\"type\", e)]}\n            )\n            for key_expand, prop_expand in (({}, ()), ({\"ctrl\": True}, ((\"use_expand\", True),)))"
+  },
+  {
+    "version": "4.2",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 525,
+    "text": "            # Hack to prevent fall-through, when sync select isn't enabled (and the island button isn't visible).\n            (\"mesh.select_mode\", {\"type\": 'FOUR', \"value\": 'PRESS'}, None),\n            *((\"uv.select_mode\", {\"type\": NUMBERS_1[i], \"value\": 'PRESS'},\n               {\"properties\": [(\"type\", e)]})\n              for i, e in enumerate(('VERTEX', 'EDGE', 'FACE', 'ISLAND')))\n        ]"
+  },
+  {
+    "version": "4.2",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 1008,
+    "text": "        # Keyframes and drivers\n        (\"anim.keyframe_insert_button\", {\"type\": 'I', \"value\": 'PRESS'},\n         {\"properties\": [(\"all\", True)]}),\n        (\"anim.keyframe_delete_button\", {\"type\": 'I', \"value\": 'PRESS', \"alt\": True},\n         {\"properties\": [(\"all\", True)]}),\n        (\"anim.keyframe_clear_button\", {\"type\": 'I', \"value\": 'PRESS', \"shift\": True, \"alt\": True},"
+  },
+  {
+    "version": "4.2",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 1078,
+    "text": "        (\"mask.handle_type_set\", {\"type\": 'V', \"value\": 'PRESS'}, None),\n        (\"mask.normals_make_consistent\",\n         {\"type\": 'N', \"value\": 'PRESS', \"ctrl\" if params.legacy else \"shift\": True}, None),\n        (\"mask.parent_set\", {\"type\": 'P', \"value\": 'PRESS', \"ctrl\": True}, None),\n        (\"mask.parent_clear\", {\"type\": 'P', \"value\": 'PRESS', \"alt\": True}, None),\n        (\"mask.shape_key_insert\", {\"type\": 'I', \"value\": 'PRESS'}, None),"
+  },
+  {
+    "version": "4.2",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 1306,
+    "text": "        (\"outliner.keyingset_remove_selected\", {\"type\": 'K', \"value\": 'PRESS', \"alt\": True}, None),\n        (\"anim.keyframe_insert\", {\"type\": 'I', \"value\": 'PRESS'}, None),\n        (\"anim.keyframe_delete\", {\"type\": 'I', \"value\": 'PRESS', \"alt\": True}, None),\n        (\"outliner.drivers_add_selected\", {\"type\": 'D', \"value\": 'PRESS', \"ctrl\": True}, None),\n        (\"outliner.drivers_delete_selected\", {\"type\": 'D', \"value\": 'PRESS', \"ctrl\": True, \"alt\": True}, None),\n        (\"outliner.collection_new\", {\"type\": 'C', \"value\": 'PRESS'}, None),"
+  },
+  {
+    "version": "4.2",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 3537,
+    "text": "            items.append(\n                (\"screen.animation_play\", {\"type\": 'SPACE', \"value\": 'PRESS', \"shift\": True}, None),\n            )\n        elif params.spacebar_action == 'PLAY':\n            items.append(\n                (\"screen.animation_play\", {\"type\": 'SPACE', \"value\": 'PRESS'}, None),"
+  },
+  {
+    "version": "4.2",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 3541,
+    "text": "            items.append(\n                (\"screen.animation_play\", {\"type\": 'SPACE', \"value\": 'PRESS'}, None),\n            )\n        else:\n            assert False, \"unreachable\"\n"
+  },
+  {
+    "version": "4.2",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 3547,
+    "text": "        items.extend([\n            (\"screen.animation_play\", {\"type\": 'SPACE', \"value\": 'PRESS', \"shift\": True, \"ctrl\": True},\n             {\"properties\": [(\"reverse\", True)]}),\n        ])\n    else:\n        # Old playback"
+  },
+  {
+    "version": "4.2",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 3561,
+    "text": "             {\"properties\": [(\"end\", False)]}),\n            (\"screen.animation_play\", {\"type\": 'A', \"value\": 'PRESS', \"alt\": True}, None),\n            (\"screen.animation_play\", {\"type\": 'A', \"value\": 'PRESS', \"shift\": True, \"alt\": True},\n             {\"properties\": [(\"reverse\", True)]}),\n        ])\n"
+  },
+  {
+    "version": "4.2",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 3562,
+    "text": "            (\"screen.animation_play\", {\"type\": 'A', \"value\": 'PRESS', \"alt\": True}, None),\n            (\"screen.animation_play\", {\"type\": 'A', \"value\": 'PRESS', \"shift\": True, \"alt\": True},\n             {\"properties\": [(\"reverse\", True)]}),\n        ])\n\n    items.extend(["
+  },
+  {
+    "version": "4.2",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 3568,
+    "text": "        (\"screen.animation_cancel\", {\"type\": 'ESC', \"value\": 'PRESS'}, None),\n        (\"screen.animation_play\", {\"type\": 'MEDIA_PLAY', \"value\": 'PRESS'}, None),\n        (\"screen.animation_cancel\", {\"type\": 'MEDIA_STOP', \"value\": 'PRESS'}, None),\n    ])\n\n    return keymap"
+  },
+  {
+    "version": "4.2",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 4898,
+    "text": "         {\"properties\": [(\"data_path\", 'tool_settings.use_transform_data_origin')]}),\n        (\"anim.keyframe_insert_menu\", {\"type\": 'K', \"value\": 'PRESS'}, {\"properties\": [(\"always_prompt\", True)]}),\n        (\"anim.keyframe_delete_v3d\", {\"type\": 'I', \"value\": 'PRESS', \"alt\": True}, None),\n        (\"anim.keying_set_active_set\", {\"type\": 'K', \"value\": 'PRESS', \"shift\": True}, None),\n        (\"collection.create\", {\"type\": 'G', \"value\": 'PRESS', \"ctrl\": True}, None),\n        (\"collection.objects_remove\", {\"type\": 'G', \"value\": 'PRESS', \"ctrl\": True, \"alt\": True}, None),"
+  },
+  {
+    "version": "4.2",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 4919,
+    "text": "        items.extend([\n            (\"anim.keyframe_insert\", {\"type\": 'I', \"value\": 'CLICK'}, None),\n            op_menu_pie(\"ANIM_MT_keyframe_insert_pie\", {\"type\": 'I', \"value\": 'CLICK_DRAG'}),\n        ])\n    else:\n        items.extend(["
+  },
+  {
+    "version": "4.2",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 4924,
+    "text": "        items.extend([\n            (\"anim.keyframe_insert\", {\"type\": 'I', \"value\": 'PRESS'}, None),\n        ])\n\n    if params.legacy:\n        items.extend(["
+  },
+  {
+    "version": "4.2",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 5047,
+    "text": "        (\"transform.bbone_resize\", {\"type\": 'S', \"value\": 'PRESS', \"shift\": True, \"ctrl\": True, \"alt\": True}, None),\n        (\"anim.keyframe_insert_menu\", {\"type\": 'K', \"value\": 'PRESS'}, {\"properties\": [(\"always_prompt\", True)]}),\n        (\"anim.keyframe_delete_v3d\", {\"type\": 'I', \"value\": 'PRESS', \"alt\": True}, None),\n        (\"anim.keying_set_active_set\", {\"type\": 'K', \"value\": 'PRESS', \"shift\": True}, None),\n        (\"pose.push\", {\"type\": 'E', \"value\": 'PRESS', \"ctrl\": True}, None),\n        (\"pose.relax\", {\"type\": 'E', \"value\": 'PRESS', \"alt\": True}, None),"
+  },
+  {
+    "version": "4.2",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 5061,
+    "text": "        items.extend([\n            (\"anim.keyframe_insert\", {\"type\": 'I', \"value\": 'CLICK'}, None),\n            op_menu_pie(\"ANIM_MT_keyframe_insert_pie\", {\"type\": 'I', \"value\": 'CLICK_DRAG'}),\n        ])\n    else:\n        items.extend(["
+  },
+  {
+    "version": "4.2",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 5066,
+    "text": "        items.extend([\n            (\"anim.keyframe_insert\", {\"type\": 'I', \"value\": 'PRESS'}, None),\n        ])\n\n    return keymap\n"
+  },
+  {
+    "version": "4.2",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 5640,
+    "text": "        # Mask\n        (\"paint.mask_flood_fill\", {\"type\": 'M', \"value\": 'PRESS', \"alt\": True},\n         {\"properties\": [(\"mode\", 'VALUE'), (\"value\", 0.0)]}),\n        (\"paint.mask_flood_fill\", {\"type\": 'I', \"value\": 'PRESS', \"ctrl\": True},\n         {\"properties\": [(\"mode\", 'INVERT')]}),\n        (\"paint.mask_box_gesture\", {\"type\": 'B', \"value\": 'PRESS'},"
+  },
+  {
+    "version": "4.2",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 5642,
+    "text": "         {\"properties\": [(\"mode\", 'VALUE'), (\"value\", 0.0)]}),\n        (\"paint.mask_flood_fill\", {\"type\": 'I', \"value\": 'PRESS', \"ctrl\": True},\n         {\"properties\": [(\"mode\", 'INVERT')]}),\n        (\"paint.mask_box_gesture\", {\"type\": 'B', \"value\": 'PRESS'},\n         {\"properties\": [(\"mode\", 'VALUE'), (\"value\", 0.0)]}),\n        # Dynamic topology"
+  },
+  {
+    "version": "4.2",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 5650,
+    "text": "        # Remesh\n        (\"object.voxel_remesh\", {\"type\": 'R', \"value\": 'PRESS', \"ctrl\": True}, None),\n        (\"object.voxel_size_edit\", {\"type\": 'R', \"value\": 'PRESS'}, None),\n        # Color\n        (\"sculpt.sample_color\", {\"type\": 'X', \"value\": 'PRESS', \"shift\": True}, None),\n        (\"paint.brush_colors_flip\", {\"type\": 'X', \"value\": 'PRESS', }, None),"
+  },
+  {
+    "version": "4.2",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 5839,
+    "text": "        # Tools.\n        (\"mesh.normals_make_consistent\", {\"type\": 'N', \"value\": 'PRESS', \"ctrl\" if params.legacy else \"shift\": True},\n         {\"properties\": [(\"inside\", False)]}),\n        (\"mesh.normals_make_consistent\", {\"type\": 'N', \"value\": 'PRESS', \"shift\": True, \"ctrl\": True},\n         {\"properties\": [(\"inside\", True)]}),\n        op_tool_optional("
+  },
+  {
+    "version": "4.2",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 5841,
+    "text": "         {\"properties\": [(\"inside\", False)]}),\n        (\"mesh.normals_make_consistent\", {\"type\": 'N', \"value\": 'PRESS', \"shift\": True, \"ctrl\": True},\n         {\"properties\": [(\"inside\", True)]}),\n        op_tool_optional(\n            (\"view3d.edit_mesh_extrude_move_normal\", {\"type\": 'E', \"value\": 'PRESS'}, None),\n            (op_tool_cycle, \"builtin.extrude_region\"), params),"
+  },
+  {
+    "version": "4.2",
+    "file": "presets/keyconfig/keymap_data/blender_default.py",
+    "line": 6268,
+    "text": "        *_template_items_hide_reveal_actions(\"curve.hide\", \"curve.reveal\"),\n        (\"curve.normals_make_consistent\",\n         {\"type\": 'N', \"value\": 'PRESS', \"ctrl\" if params.legacy else \"shift\": True}, None),\n        (\"object.vertex_parent_set\", {\"type\": 'P', \"value\": 'PRESS', \"ctrl\": True}, None),\n        op_menu(\"VIEW3D_MT_hook\", {\"type\": 'H', \"value\": 'PRESS', \"ctrl\": True}),\n        *_template_items_proportional_editing("
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/properties_render.py",
+    "line": 50,
+    "text": "\nclass RENDER_PT_color_management(RenderButtonsPanel, Panel):\n    bl_label = \"Color Management\"\n    bl_options = {'DEFAULT_CLOSED'}\n    bl_order = 100\n    COMPAT_ENGINES = {"
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/properties_render.py",
+    "line": 89,
+    "text": "\nclass RENDER_PT_color_management_display_settings(RenderButtonsPanel, Panel):\n    bl_label = \"Display\"\n    bl_parent_id = \"RENDER_PT_color_management\"\n    bl_options = {'DEFAULT_CLOSED'}\n    COMPAT_ENGINES = {"
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/properties_render.py",
+    "line": 91,
+    "text": "    bl_label = \"Display\"\n    bl_parent_id = \"RENDER_PT_color_management\"\n    bl_options = {'DEFAULT_CLOSED'}\n    COMPAT_ENGINES = {\n        'BLENDER_RENDER',\n        'BLENDER_EEVEE',"
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/properties_render.py",
+    "line": 121,
+    "text": "\nclass RENDER_PT_color_management_curves(RenderButtonsPanel, Panel):\n    bl_label = \"Use Curves\"\n    bl_parent_id = \"RENDER_PT_color_management\"\n    bl_options = {'DEFAULT_CLOSED'}\n    COMPAT_ENGINES = {"
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/properties_render.py",
+    "line": 123,
+    "text": "    bl_label = \"Use Curves\"\n    bl_parent_id = \"RENDER_PT_color_management\"\n    bl_options = {'DEFAULT_CLOSED'}\n    COMPAT_ENGINES = {\n        'BLENDER_RENDER',\n        'BLENDER_EEVEE',"
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/properties_render.py",
+    "line": 1385,
+    "text": "    RENDER_PT_hydra_debug,\n    RENDER_PT_color_management,\n    RENDER_PT_color_management_display_settings,\n    RENDER_PT_color_management_curves,\n)\n"
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/properties_render.py",
+    "line": 1386,
+    "text": "    RENDER_PT_color_management,\n    RENDER_PT_color_management_display_settings,\n    RENDER_PT_color_management_curves,\n)\n\nif __name__ == \"__main__\":  # only for live edit."
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/properties_render.py",
+    "line": 1387,
+    "text": "    RENDER_PT_color_management_display_settings,\n    RENDER_PT_color_management_curves,\n)\n\nif __name__ == \"__main__\":  # only for live edit.\n    from bpy.utils import register_class"
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 184,
+    "text": "            elif mode_string == 'SCULPT':\n                row.popover(panel=\"VIEW3D_PT_sculpt_symmetry_for_topbar\", text=\"\")\n            elif mode_string == 'PAINT_VERTEX':\n                row.popover(panel=\"VIEW3D_PT_tools_vertexpaint_symmetry_for_topbar\", text=\"\")\n        elif mode_string == 'SCULPT_CURVES':\n            ob = context.object"
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 1601,
+    "text": "\n        layout.operator(\"screen.animation_play\", text=\"Play Animation\")\n\n        layout.separator()\n\n        layout.operator("
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 2966,
+    "text": "\n        layout.operator(\"anim.keyframe_insert\", text=\"Insert Keyframe\")\n        layout.operator(\"anim.keyframe_insert_menu\", text=\"Insert Keyframe with Keying Set\").always_prompt = True\n        layout.operator(\"anim.keyframe_delete_v3d\", text=\"Delete Keyframes...\")\n        layout.operator(\"anim.keyframe_clear_v3d\", text=\"Clear Keyframes...\")\n        layout.operator(\"anim.keying_set_active_set\", text=\"Change Keying Set...\")"
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 2967,
+    "text": "        layout.operator(\"anim.keyframe_insert\", text=\"Insert Keyframe\")\n        layout.operator(\"anim.keyframe_insert_menu\", text=\"Insert Keyframe with Keying Set\").always_prompt = True\n        layout.operator(\"anim.keyframe_delete_v3d\", text=\"Delete Keyframes...\")\n        layout.operator(\"anim.keyframe_clear_v3d\", text=\"Clear Keyframes...\")\n        layout.operator(\"anim.keying_set_active_set\", text=\"Change Keying Set...\")\n"
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 3232,
+    "text": "\n        layout.operator(\"anim.keyframe_insert\", text=\"Insert Keyframe\")\n        layout.operator(\"anim.keyframe_insert_menu\", text=\"Insert Keyframe with Keying Set\").always_prompt = True\n\n        layout.separator()\n"
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 3233,
+    "text": "        layout.operator(\"anim.keyframe_insert\", text=\"Insert Keyframe\")\n        layout.operator(\"anim.keyframe_insert_menu\", text=\"Insert Keyframe with Keying Set\").always_prompt = True\n\n        layout.separator()\n\n        layout.operator_context = 'EXEC_REGION_WIN'"
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 3857,
+    "text": "        layout.operator(\n            \"sculpt.dynamic_topology_toggle\", text=\"Dynamic Topology\",\n            icon='CHECKBOX_HLT' if context.sculpt_object.use_dynamic_topology_sculpting else 'CHECKBOX_DEHLT',\n        )\n\n        layout.separator()"
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 3964,
+    "text": "\n        props = layout.operator(\"paint.mask_flood_fill\", text=\"Fill Mask\")\n        props.mode = 'VALUE'\n        props.value = 1\n\n        props = layout.operator(\"paint.mask_flood_fill\", text=\"Clear Mask\")"
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 3968,
+    "text": "\n        props = layout.operator(\"paint.mask_flood_fill\", text=\"Clear Mask\")\n        props.mode = 'VALUE'\n        props.value = 0\n\n        props = layout.operator(\"paint.mask_flood_fill\", text=\"Invert Mask\")"
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 3972,
+    "text": "\n        props = layout.operator(\"paint.mask_flood_fill\", text=\"Invert Mask\")\n        props.mode = 'INVERT'\n\n        layout.separator()\n"
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 4024,
+    "text": "\n        props = layout.operator(\"mesh.paint_mask_extract\", text=\"Mask Extract\")\n\n        layout.separator()\n\n        props = layout.operator(\"mesh.paint_mask_slice\", text=\"Mask Slice\")"
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 4457,
+    "text": "\n        layout.operator(\"anim.keyframe_insert\", text=\"Insert Keyframe\")\n        layout.operator(\"anim.keyframe_insert_menu\", text=\"Insert Keyframe with Keying Set\").always_prompt = True\n\n        layout.separator()\n"
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 4458,
+    "text": "        layout.operator(\"anim.keyframe_insert\", text=\"Insert Keyframe\")\n        layout.operator(\"anim.keyframe_insert_menu\", text=\"Insert Keyframe with Keying Set\").always_prompt = True\n\n        layout.separator()\n\n        layout.operator(\"pose.copy\", icon='COPYDOWN')"
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 4816,
+    "text": "        layout.operator_context = 'INVOKE_REGION_WIN'\n        layout.operator(\"mesh.select_mode\", text=\"Vertex\", icon='VERTEXSEL').type = 'VERT'\n        layout.operator(\"mesh.select_mode\", text=\"Edge\", icon='EDGESEL').type = 'EDGE'\n        layout.operator(\"mesh.select_mode\", text=\"Face\", icon='FACESEL').type = 'FACE'\n\n"
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 4817,
+    "text": "        layout.operator(\"mesh.select_mode\", text=\"Vertex\", icon='VERTEXSEL').type = 'VERT'\n        layout.operator(\"mesh.select_mode\", text=\"Edge\", icon='EDGESEL').type = 'EDGE'\n        layout.operator(\"mesh.select_mode\", text=\"Face\", icon='FACESEL').type = 'FACE'\n\n\nclass VIEW3D_MT_edit_mesh_extrude(Menu):"
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 4818,
+    "text": "        layout.operator(\"mesh.select_mode\", text=\"Edge\", icon='EDGESEL').type = 'EDGE'\n        layout.operator(\"mesh.select_mode\", text=\"Face\", icon='FACESEL').type = 'FACE'\n\n\nclass VIEW3D_MT_edit_mesh_extrude(Menu):\n    bl_label = \"Extrude\""
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 5107,
+    "text": "        layout.operator(\"mesh.flip_normals\", text=\"Flip\")\n        layout.operator(\"mesh.normals_make_consistent\", text=\"Recalculate Outside\").inside = False\n        layout.operator(\"mesh.normals_make_consistent\", text=\"Recalculate Inside\").inside = True\n\n        layout.separator()\n"
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 5108,
+    "text": "        layout.operator(\"mesh.normals_make_consistent\", text=\"Recalculate Outside\").inside = False\n        layout.operator(\"mesh.normals_make_consistent\", text=\"Recalculate Inside\").inside = True\n\n        layout.separator()\n\n        layout.operator(\"mesh.set_normals_from_faces\", text=\"Set from Faces\")"
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 5362,
+    "text": "                layout.operator_menu_enum(\"curve.handle_type_set\", \"type\")\n                layout.operator(\"curve.normals_make_consistent\")\n\n                layout.separator()\n\n            layout.operator(\"curve.smooth\")"
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 5441,
+    "text": "\n        layout.operator(\"curve.normals_make_consistent\")\n        layout.operator(\"curve.spline_weight_set\")\n        layout.operator(\"curve.radius_set\")\n\n        layout.separator()"
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 6424,
+    "text": "\n        props = pie.operator(\"paint.mask_flood_fill\", text=\"Invert Mask\")\n        props.mode = 'INVERT'\n        props = pie.operator(\"paint.mask_flood_fill\", text=\"Clear Mask\")\n        props.mode = 'VALUE'\n        props.value = 0.0"
+  },
+  {
+    "version": "4.2",
+    "file": "startup/bl_ui/space_view3d.py",
+    "line": 6426,
+    "text": "        props.mode = 'INVERT'\n        props = pie.operator(\"paint.mask_flood_fill\", text=\"Clear Mask\")\n        props.mode = 'VALUE'\n        props.value = 0.0\n        props = pie.operator(\"sculpt.mask_filter\", text=\"Smooth Mask\")\n        props.filter_type = 'SMOOTH'"
+  }
+]

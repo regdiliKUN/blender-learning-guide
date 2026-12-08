@@ -1,0 +1,67 @@
+[
+  {
+    "case": "semantic_metadata_read_failure_fails_open",
+    "metadata": {
+      "key": "MESH_OT_normals_make_consistent",
+      "label": "Native normals",
+      "description": "Native description",
+      "owner": "",
+      "area": "VIEW_3D",
+      "operator_type": "",
+      "kind": "OPERATOR",
+      "parameters": ""
+    },
+    "resolved_slug": "recalculate_normals",
+    "bug": true
+  },
+  {
+    "case": "menu_remove_failure_forgets_callback",
+    "after_failure": {
+      "callbacks": 1,
+      "tracked": false
+    },
+    "after_retry": {
+      "callbacks": 1,
+      "tracked": false
+    },
+    "bug": true
+  },
+  {
+    "case": "class_unregister_failure_forgets_class",
+    "after_failure": {
+      "registered": [
+        "BLGUIDE_PT_learning_panel"
+      ],
+      "tracked": []
+    },
+    "after_retry": {
+      "registered": [
+        "BLGUIDE_PT_learning_panel"
+      ],
+      "tracked": []
+    },
+    "bug": true
+  },
+  {
+    "case": "property_unregister_failure_aborts_and_forgets_property",
+    "error": "injected property-delete failure",
+    "after_failure": {
+      "properties": [
+        "blguide_search",
+        "blguide_category"
+      ],
+      "tracked": [
+        "blguide_search"
+      ],
+      "registered_classes": 74
+    },
+    "after_retry": {
+      "properties": [
+        "blguide_category"
+      ],
+      "tracked": [],
+      "registered_classes": 0
+    },
+    "bug": true
+  }
+]

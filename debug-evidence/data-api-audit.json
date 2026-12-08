@@ -1,0 +1,1630 @@
+{
+  "source": "<local-addon-source>\\__init__.py",
+  "source_sha256": "0e1e406af002c5ae9f9632401bf43ff0bc323adf34d7fe7f6ae67e829609fb04",
+  "tutorial_count": 72,
+  "category_count": 8,
+  "tutorials": [
+    {
+      "slug": "select_all",
+      "category": "基础操作",
+      "label": "全选 / 取消全选",
+      "icon": "RESTRICT_SELECT_OFF",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "move",
+      "category": "基础操作",
+      "label": "移动",
+      "icon": "EMPTY_SINGLE_ARROW",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "rotate",
+      "category": "基础操作",
+      "label": "旋转",
+      "icon": "ORIENTATION_GIMBAL",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "scale",
+      "category": "基础操作",
+      "label": "缩放",
+      "icon": "ORIENTATION_LOCAL",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "pivot_point",
+      "category": "基础操作",
+      "label": "变换枢轴点",
+      "icon": "PIVOT_CURSOR",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "transform_orientation",
+      "category": "基础操作",
+      "label": "变换方向",
+      "icon": "ORIENTATION_GLOBAL",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "apply_transform",
+      "category": "基础操作",
+      "label": "应用变换",
+      "icon": "OBJECT_ORIGIN",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "duplicate",
+      "category": "基础操作",
+      "label": "复制物体",
+      "icon": "DUPLICATE",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "undo_redo",
+      "category": "基础操作",
+      "label": "撤销与重做",
+      "icon": "LOOP_BACK",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "search_menu",
+      "category": "基础操作",
+      "label": "搜索 Blender 命令",
+      "icon": "VIEWZOOM",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "edit_mode",
+      "category": "网格编辑",
+      "label": "编辑模式",
+      "icon": "EDITMODE_HLT",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "extrude",
+      "category": "网格编辑",
+      "label": "挤出区域",
+      "icon": "FACESEL",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "inset",
+      "category": "网格编辑",
+      "label": "内插面",
+      "icon": "MOD_SOLIDIFY",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "bevel",
+      "category": "网格编辑",
+      "label": "倒角",
+      "icon": "MOD_BEVEL",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "loop_cut",
+      "category": "网格编辑",
+      "label": "环切并滑移",
+      "icon": "MESH_GRID",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "subdivide",
+      "category": "网格编辑",
+      "label": "细分网格",
+      "icon": "MESH_GRID",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "merge_by_distance",
+      "category": "网格编辑",
+      "label": "按距离合并",
+      "icon": "AUTOMERGE_ON",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "dissolve",
+      "category": "网格编辑",
+      "label": "溶解元素",
+      "icon": "X",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "fill_face",
+      "category": "网格编辑",
+      "label": "创建面",
+      "icon": "FACESEL",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "bridge_edge_loops",
+      "category": "网格编辑",
+      "label": "桥接边循环",
+      "icon": "MOD_SKIN",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "recalculate_normals",
+      "category": "网格编辑",
+      "label": "重新计算法线",
+      "icon": "NORMALS_FACE",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "separate",
+      "category": "网格编辑",
+      "label": "分离网格",
+      "icon": "UNLINKED",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "loop_select",
+      "category": "网格编辑",
+      "label": "循环选择",
+      "icon": "EDGESEL",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "sculpt_mode",
+      "category": "雕刻",
+      "label": "雕刻模式",
+      "icon": "SCULPTMODE_HLT",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "sculpt_draw",
+      "category": "雕刻",
+      "label": "绘制笔刷",
+      "icon": "BRUSH_DATA",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "sculpt_clay",
+      "category": "雕刻",
+      "label": "黏土笔刷",
+      "icon": "BRUSH_DATA",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "sculpt_smooth",
+      "category": "雕刻",
+      "label": "平滑笔刷",
+      "icon": "BRUSH_DATA",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "sculpt_grab",
+      "category": "雕刻",
+      "label": "抓取笔刷",
+      "icon": "BRUSH_DATA",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "sculpt_mask",
+      "category": "雕刻",
+      "label": "遮罩",
+      "icon": "MOD_MASK",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "sculpt_face_sets",
+      "category": "雕刻",
+      "label": "面组",
+      "icon": "FACE_MAPS",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "sculpt_dyntopo",
+      "category": "雕刻",
+      "label": "动态拓扑",
+      "icon": "MOD_DECIM",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "sculpt_voxel_remesh",
+      "category": "雕刻",
+      "label": "体素重构",
+      "icon": "MOD_REMESH",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "sculpt_symmetry",
+      "category": "雕刻",
+      "label": "雕刻对称",
+      "icon": "MOD_MIRROR",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "sculpt_mask_extract",
+      "category": "雕刻",
+      "label": "遮罩提取",
+      "icon": "MOD_SOLIDIFY",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "modifier_subdivision",
+      "category": "修改器",
+      "label": "细分曲面",
+      "icon": "MOD_SUBSURF",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "modifier_mirror",
+      "category": "修改器",
+      "label": "镜像",
+      "icon": "MOD_MIRROR",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "modifier_solidify",
+      "category": "修改器",
+      "label": "实体化",
+      "icon": "MOD_SOLIDIFY",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "modifier_bevel",
+      "category": "修改器",
+      "label": "倒角修改器",
+      "icon": "MOD_BEVEL",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "modifier_boolean",
+      "category": "修改器",
+      "label": "布尔",
+      "icon": "MOD_BOOLEAN",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "modifier_remesh",
+      "category": "修改器",
+      "label": "重构网格",
+      "icon": "MOD_REMESH",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "modifier_decimate",
+      "category": "修改器",
+      "label": "精简",
+      "icon": "MOD_DECIM",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "modifier_armature",
+      "category": "修改器",
+      "label": "骨架变形",
+      "icon": "MOD_ARMATURE",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "modifier_order",
+      "category": "修改器",
+      "label": "修改器顺序",
+      "icon": "SORT_ASC",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "object_join",
+      "category": "物体与数据",
+      "label": "合并物体",
+      "icon": "AUTOMERGE_ON",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "object_parent",
+      "category": "物体与数据",
+      "label": "设置父级",
+      "icon": "OUTLINER_OB_GROUP_INSTANCE",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "object_origin",
+      "category": "物体与数据",
+      "label": "设置物体原点",
+      "icon": "OBJECT_ORIGIN",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "object_shade_smooth",
+      "category": "物体与数据",
+      "label": "平滑着色",
+      "icon": "SHADING_SOLID",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "object_convert",
+      "category": "物体与数据",
+      "label": "转换物体类型",
+      "icon": "FILE_REFRESH",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "object_hide",
+      "category": "物体与数据",
+      "label": "隐藏与显示",
+      "icon": "HIDE_OFF",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "collection",
+      "category": "物体与数据",
+      "label": "集合",
+      "icon": "OUTLINER_COLLECTION",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "frame_selected",
+      "category": "视图与选择",
+      "label": "聚焦所选内容",
+      "icon": "ZOOM_SELECTED",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "frame_all",
+      "category": "视图与选择",
+      "label": "框显场景全部内容",
+      "icon": "HOME",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "camera_view",
+      "category": "视图与选择",
+      "label": "相机视图",
+      "icon": "CAMERA_DATA",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "view_local",
+      "category": "视图与选择",
+      "label": "局部视图",
+      "icon": "HIDE_OFF",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "xray",
+      "category": "视图与选择",
+      "label": "透视选择",
+      "icon": "XRAY",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "wireframe",
+      "category": "视图与选择",
+      "label": "线框显示",
+      "icon": "SHADING_WIRE",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "selection_modes",
+      "category": "视图与选择",
+      "label": "顶点 / 边 / 面选择",
+      "icon": "EDITMODE_HLT",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "material_slot",
+      "category": "材质与渲染",
+      "label": "材质槽",
+      "icon": "MATERIAL",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "material_preview",
+      "category": "材质与渲染",
+      "label": "材质预览",
+      "icon": "MATERIAL_DATA",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "render_preview",
+      "category": "材质与渲染",
+      "label": "渲染预览",
+      "icon": "SHADING_RENDERED",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "render_image",
+      "category": "材质与渲染",
+      "label": "渲染图像",
+      "icon": "RENDER_STILL",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "render_engine",
+      "category": "材质与渲染",
+      "label": "渲染引擎",
+      "icon": "SCENE",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "world_shader",
+      "category": "材质与渲染",
+      "label": "世界背景",
+      "icon": "WORLD",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "color_management",
+      "category": "材质与渲染",
+      "label": "色彩管理",
+      "icon": "COLOR",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "uv_unwrap",
+      "category": "材质与渲染",
+      "label": "UV 展开",
+      "icon": "GROUP_UVS",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "keyframe",
+      "category": "动画与绑定",
+      "label": "插入关键帧",
+      "icon": "KEY_HLT",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "play_animation",
+      "category": "动画与绑定",
+      "label": "播放 / 暂停",
+      "icon": "PLAY",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "timeline",
+      "category": "动画与绑定",
+      "label": "时间线",
+      "icon": "TIME",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "armature_pose",
+      "category": "动画与绑定",
+      "label": "姿态模式",
+      "icon": "ARMATURE_DATA",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "parent_armature",
+      "category": "动画与绑定",
+      "label": "绑定到骨架",
+      "icon": "ARMATURE_DATA",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "shape_key",
+      "category": "动画与绑定",
+      "label": "形态键",
+      "icon": "SHAPEKEY_DATA",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    },
+    {
+      "slug": "graph_editor",
+      "category": "动画与绑定",
+      "label": "曲线编辑器",
+      "icon": "GRAPH",
+      "field_count": 7,
+      "nonempty": true,
+      "icons": {
+        "3.6": true,
+        "4.2": true
+      }
+    }
+  ],
+  "operators": [
+    {
+      "operator": "mesh.select_all",
+      "slug": "select_all",
+      "semantic_allowlist": {
+        "action": [
+          "TOGGLE",
+          "SELECT",
+          "DESELECT"
+        ]
+      },
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "mesh.extrude_region",
+      "slug": "extrude",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "mesh.extrude_region_move",
+      "slug": "extrude",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "mesh.inset",
+      "slug": "inset",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "mesh.bevel",
+      "slug": "bevel",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "mesh.loopcut_slide",
+      "slug": "loop_cut",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "mesh.subdivide",
+      "slug": "subdivide",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "mesh.remove_doubles",
+      "slug": "merge_by_distance",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "mesh.merge_by_distance",
+      "slug": "merge_by_distance",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "mesh.dissolve_mode",
+      "slug": "dissolve",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "mesh.dissolve_verts",
+      "slug": "dissolve",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "mesh.dissolve_edges",
+      "slug": "dissolve",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "mesh.dissolve_faces",
+      "slug": "dissolve",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "mesh.edge_face_add",
+      "slug": "fill_face",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "mesh.bridge_edge_loops",
+      "slug": "bridge_edge_loops",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "mesh.normals_make_consistent",
+      "slug": "recalculate_normals",
+      "semantic_allowlist": {
+        "inside": false
+      },
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "mesh.separate",
+      "slug": "separate",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "mesh.loop_multi_select",
+      "slug": "loop_select",
+      "semantic_allowlist": {
+        "ring": false
+      },
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "transform.translate",
+      "slug": "move",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "transform.rotate",
+      "slug": "rotate",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "transform.resize",
+      "slug": "scale",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "object.transform_apply",
+      "slug": "apply_transform",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "object.duplicate_move",
+      "slug": "duplicate",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "object.join",
+      "slug": "object_join",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "object.parent_set",
+      "slug": "object_parent",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "object.origin_set",
+      "slug": "object_origin",
+      "semantic_allowlist": {
+        "type": "ORIGIN_GEOMETRY"
+      },
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "object.shade_smooth",
+      "slug": "object_shade_smooth",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "object.convert",
+      "slug": "object_convert",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "object.hide_view_set",
+      "slug": "object_hide",
+      "semantic_allowlist": {
+        "unselected": false
+      },
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "view3d.view_selected",
+      "slug": "frame_selected",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "view3d.view_all",
+      "slug": "frame_all",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "view3d.view_camera",
+      "slug": "camera_view",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "view3d.localview",
+      "slug": "view_local",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "view3d.toggle_xray",
+      "slug": "xray",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "sculpt.dynamic_topology_toggle",
+      "slug": "sculpt_dyntopo",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "object.voxel_remesh",
+      "slug": "sculpt_voxel_remesh",
+      "semantic_allowlist": {},
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "operator": "render.render",
+      "slug": "render_image",
+      "semantic_allowlist": {
+        "animation": false,
+        "write_still": false
+      },
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    }
+  ],
+  "modifiers": [
+    {
+      "type": "SUBSURF",
+      "slug": "modifier_subdivision",
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "type": "MIRROR",
+      "slug": "modifier_mirror",
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "type": "SOLIDIFY",
+      "slug": "modifier_solidify",
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "type": "BEVEL",
+      "slug": "modifier_bevel",
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "type": "BOOLEAN",
+      "slug": "modifier_boolean",
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "type": "REMESH",
+      "slug": "modifier_remesh",
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "type": "DECIMATE",
+      "slug": "modifier_decimate",
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "type": "ARMATURE",
+      "slug": "modifier_armature",
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    }
+  ],
+  "properties": [
+    {
+      "owner": "Object",
+      "property": "location",
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "owner": "Object",
+      "property": "rotation_euler",
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "owner": "Object",
+      "property": "scale",
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "owner": "BevelModifier",
+      "property": "width",
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "owner": "BevelModifier",
+      "property": "segments",
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "owner": "SubsurfModifier",
+      "property": "levels",
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "owner": "SubsurfModifier",
+      "property": "render_levels",
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "owner": "SolidifyModifier",
+      "property": "thickness",
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "owner": "DecimateModifier",
+      "property": "ratio",
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "owner": "BooleanModifier",
+      "property": "operation",
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "owner": "ToolSettings",
+      "property": "transform_pivot_point",
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "owner": "RenderSettings",
+      "property": "engine",
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "owner": "ColorManagedViewSettings",
+      "property": "view_transform",
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    },
+    {
+      "owner": "ColorManagedViewSettings",
+      "property": "exposure",
+      "versions": {
+        "3.6": "UNKNOWN",
+        "4.2": "UNKNOWN"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "version": "3.6",
+      "name": "ops.mesh",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/3.6/bpy.ops.mesh.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "3.6",
+      "name": "ops.object",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/3.6/bpy.ops.object.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "3.6",
+      "name": "ops.render",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/3.6/bpy.ops.render.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "3.6",
+      "name": "ops.sculpt",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/3.6/bpy.ops.sculpt.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "3.6",
+      "name": "ops.transform",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/3.6/bpy.ops.transform.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "3.6",
+      "name": "ops.view3d",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/3.6/bpy.ops.view3d.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "3.6",
+      "name": "types.BevelModifier",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/3.6/bpy.types.BevelModifier.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "3.6",
+      "name": "types.BooleanModifier",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/3.6/bpy.types.BooleanModifier.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "3.6",
+      "name": "types.ColorManagedViewSettings",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/3.6/bpy.types.ColorManagedViewSettings.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "3.6",
+      "name": "types.DecimateModifier",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/3.6/bpy.types.DecimateModifier.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "3.6",
+      "name": "types.Object",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/3.6/bpy.types.Object.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "3.6",
+      "name": "types.RenderSettings",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/3.6/bpy.types.RenderSettings.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "3.6",
+      "name": "types.SolidifyModifier",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/3.6/bpy.types.SolidifyModifier.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "3.6",
+      "name": "types.SubsurfModifier",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/3.6/bpy.types.SubsurfModifier.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "3.6",
+      "name": "types.ToolSettings",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/3.6/bpy.types.ToolSettings.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "3.6",
+      "name": "icons",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v3.6.23/source/blender/editors/include/UI_icons.h",
+      "sha256": "e17569b0c214a52333f17139fe9e565cb4445e9f86a574131a302e1de22a1a21"
+    },
+    {
+      "version": "4.2",
+      "name": "ops.mesh",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/4.2/bpy.ops.mesh.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "4.2",
+      "name": "ops.object",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/4.2/bpy.ops.object.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "4.2",
+      "name": "ops.render",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/4.2/bpy.ops.render.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "4.2",
+      "name": "ops.sculpt",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/4.2/bpy.ops.sculpt.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "4.2",
+      "name": "ops.transform",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/4.2/bpy.ops.transform.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "4.2",
+      "name": "ops.view3d",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/4.2/bpy.ops.view3d.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "4.2",
+      "name": "types.BevelModifier",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/4.2/bpy.types.BevelModifier.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "4.2",
+      "name": "types.BooleanModifier",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/4.2/bpy.types.BooleanModifier.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "4.2",
+      "name": "types.ColorManagedViewSettings",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/4.2/bpy.types.ColorManagedViewSettings.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "4.2",
+      "name": "types.DecimateModifier",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/4.2/bpy.types.DecimateModifier.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "4.2",
+      "name": "types.Object",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/4.2/bpy.types.Object.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "4.2",
+      "name": "types.RenderSettings",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/4.2/bpy.types.RenderSettings.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "4.2",
+      "name": "types.SolidifyModifier",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/4.2/bpy.types.SolidifyModifier.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "4.2",
+      "name": "types.SubsurfModifier",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/4.2/bpy.types.SubsurfModifier.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "4.2",
+      "name": "types.ToolSettings",
+      "status": "FETCH_FAILED",
+      "url": "https://docs.blender.org/api/4.2/bpy.types.ToolSettings.html",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "version": "4.2",
+      "name": "icons",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v4.2.0/source/blender/editors/include/UI_icons.hh",
+      "sha256": "a318492f93d1a3528b77c4624581fa970382efa42e2bedf4fc365f39b0626cd2"
+    }
+  ]
+}

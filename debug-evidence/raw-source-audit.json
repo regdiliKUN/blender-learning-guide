@@ -1,0 +1,1655 @@
+{
+  "sources": [
+    {
+      "version": "3.6",
+      "file": "rna_modifier",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v3.6.23/source/blender/makesrna/intern/rna_modifier.c",
+      "path": "<local-audit-workspace>\\official-api-text\\3.6-rna_modifier.c.txt",
+      "sha256": "cb411186c3b682c79bc9f2e090207d86d90ba3f5609047a3880d978466c4ca0d"
+    },
+    {
+      "version": "3.6",
+      "file": "rna_object",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v3.6.23/source/blender/makesrna/intern/rna_object.c",
+      "path": "<local-audit-workspace>\\official-api-text\\3.6-rna_object.c.txt",
+      "sha256": "de636c8490cb75416c993d73861f0337bd6fd9b2171a5e301b73b25c2112f895"
+    },
+    {
+      "version": "3.6",
+      "file": "rna_scene",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v3.6.23/source/blender/makesrna/intern/rna_scene.c",
+      "path": "<local-audit-workspace>\\official-api-text\\3.6-rna_scene.c.txt",
+      "sha256": "cb05799193f4ad5eb7180cc3040a22d99f4846ac40365ae7ba3667cec2885c8b"
+    },
+    {
+      "version": "3.6",
+      "file": "rna_color",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v3.6.23/source/blender/makesrna/intern/rna_color.c",
+      "path": "<local-audit-workspace>\\official-api-text\\3.6-rna_color.c.txt",
+      "sha256": "ef21e4f8e5ed38728665ec42f2f51d8876f93c498b8f79a9c4ee45b5364e8f94"
+    },
+    {
+      "version": "3.6",
+      "file": "mesh_ops",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v3.6.23/source/blender/editors/mesh/mesh_ops.c",
+      "path": "<local-audit-workspace>\\official-api-text\\3.6-mesh_ops.c.txt",
+      "sha256": "b8df479167ba79b17d27f6bf4393871ffd5ecc7b5213dfe4eacfbf8cc2fd5efa"
+    },
+    {
+      "version": "3.6",
+      "file": "object_ops",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v3.6.23/source/blender/editors/object/object_ops.c",
+      "path": "<local-audit-workspace>\\official-api-text\\3.6-object_ops.c.txt",
+      "sha256": "8b0af5c8b9cbd884a611605cf53784f03623945339fd2419f4c53acfa11577ab"
+    },
+    {
+      "version": "3.6",
+      "file": "view3d_ops",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v3.6.23/source/blender/editors/space_view3d/view3d_ops.c",
+      "path": "<local-audit-workspace>\\official-api-text\\3.6-view3d_ops.c.txt",
+      "sha256": "8fd65e045c4b19313df2057ca1e9764b69c9206a7a8f7949f10cbc8848f0f0ab"
+    },
+    {
+      "version": "3.6",
+      "file": "sculpt_ops",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v3.6.23/source/blender/editors/sculpt_paint/sculpt_ops.cc",
+      "path": "<local-audit-workspace>\\official-api-text\\3.6-sculpt_ops.cc.txt",
+      "sha256": "e964cdde21ad2aa0aeb7e6f0dbf1fe421302bb855dd9ea814aefb28b4f0f2e5c"
+    },
+    {
+      "version": "3.6",
+      "file": "transform_ops",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v3.6.23/source/blender/editors/transform/transform_ops.c",
+      "path": "<local-audit-workspace>\\official-api-text\\3.6-transform_ops.c.txt",
+      "sha256": "eb0943fdf29c63ef783cd974d4ec22b8cc2e95e61e92e557b384d6c5d92d5645"
+    },
+    {
+      "version": "3.6",
+      "file": "render_internal",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v3.6.23/source/blender/editors/render/render_internal.cc",
+      "path": "<local-audit-workspace>\\official-api-text\\3.6-render_internal.cc.txt",
+      "sha256": "d9fbf93ebab4f278d54d557dba83ea8ce407495774a3600bed29df2548a9e88e"
+    },
+    {
+      "version": "3.6",
+      "file": "editmesh_select",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v3.6.23/source/blender/editors/mesh/editmesh_select.cc",
+      "path": "<local-audit-workspace>\\official-api-text\\3.6-editmesh_select.cc.txt",
+      "sha256": "8f14a0cb1650a9e5c603302f2226e4bffc957a325e9de7543b95d4ac15f16f10"
+    },
+    {
+      "version": "3.6",
+      "file": "editmesh_tools",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v3.6.23/source/blender/editors/mesh/editmesh_tools.cc",
+      "path": "<local-audit-workspace>\\official-api-text\\3.6-editmesh_tools.cc.txt",
+      "sha256": "d041118eac1d750e9db24814969af4546c9e524413f869bbc4ee2e14b0a641ca"
+    },
+    {
+      "version": "3.6",
+      "file": "object_transform",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v3.6.23/source/blender/editors/object/object_transform.cc",
+      "path": "<local-audit-workspace>\\official-api-text\\3.6-object_transform.cc.txt",
+      "sha256": "799e60b78634125a3ea43412bf816c8e15324ba4e2479b4a37032d60a3d2efbf"
+    },
+    {
+      "version": "3.6",
+      "file": "object_edit",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v3.6.23/source/blender/editors/object/object_edit.cc",
+      "path": "<local-audit-workspace>\\official-api-text\\3.6-object_edit.cc.txt",
+      "sha256": "1882fed638534d7b7983185fd3e3423fd91f2d615714b61bd4dab6c39d3888aa"
+    },
+    {
+      "version": "4.2",
+      "file": "rna_modifier",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v4.2.0/source/blender/makesrna/intern/rna_modifier.cc",
+      "path": "<local-audit-workspace>\\official-api-text\\4.2-rna_modifier.cc.txt",
+      "sha256": "7f1cfa9100052f0deb4821024796a46d59deb182e274e1dbbbdb6282894dfb22"
+    },
+    {
+      "version": "4.2",
+      "file": "rna_object",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v4.2.0/source/blender/makesrna/intern/rna_object.cc",
+      "path": "<local-audit-workspace>\\official-api-text\\4.2-rna_object.cc.txt",
+      "sha256": "0f2caa64de7e423d6939d49a6b9bf307113eb53b862a4e95878fc1455dfe6b11"
+    },
+    {
+      "version": "4.2",
+      "file": "rna_scene",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v4.2.0/source/blender/makesrna/intern/rna_scene.cc",
+      "path": "<local-audit-workspace>\\official-api-text\\4.2-rna_scene.cc.txt",
+      "sha256": "cff207119a3e7fcc8d9b1a7e5938aa56f18fd45911dc18ba598928307b15b23c"
+    },
+    {
+      "version": "4.2",
+      "file": "rna_color",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v4.2.0/source/blender/makesrna/intern/rna_color.cc",
+      "path": "<local-audit-workspace>\\official-api-text\\4.2-rna_color.cc.txt",
+      "sha256": "358d730fa19e23dbd4fcb244c0d6e4c92e8ec64714040c0950b0a16a051a049b"
+    },
+    {
+      "version": "4.2",
+      "file": "mesh_ops",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v4.2.0/source/blender/editors/mesh/mesh_ops.cc",
+      "path": "<local-audit-workspace>\\official-api-text\\4.2-mesh_ops.cc.txt",
+      "sha256": "f6a6d2066df874f46da316381c94190e7afdceeb68d24479c1e8a948d10aca7f"
+    },
+    {
+      "version": "4.2",
+      "file": "object_ops",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v4.2.0/source/blender/editors/object/object_ops.cc",
+      "path": "<local-audit-workspace>\\official-api-text\\4.2-object_ops.cc.txt",
+      "sha256": "59e22cfcd6ded845521bbe5cd1428fbdfb80a539dc518a5f514b06db9dcb7095"
+    },
+    {
+      "version": "4.2",
+      "file": "view3d_ops",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v4.2.0/source/blender/editors/space_view3d/view3d_ops.cc",
+      "path": "<local-audit-workspace>\\official-api-text\\4.2-view3d_ops.cc.txt",
+      "sha256": "f82de1678ac776149e45cb5d3fc6105f231b5db64445c0a6665c2df5bc83ca3f"
+    },
+    {
+      "version": "4.2",
+      "file": "sculpt_ops",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v4.2.0/source/blender/editors/sculpt_paint/sculpt_ops.cc",
+      "path": "<local-audit-workspace>\\official-api-text\\4.2-sculpt_ops.cc.txt",
+      "sha256": "5acf76f8d246bacbe3e846d545bc2bff9910c6c503aa589ffec237a1996fb5ee"
+    },
+    {
+      "version": "4.2",
+      "file": "transform_ops",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v4.2.0/source/blender/editors/transform/transform_ops.cc",
+      "path": "<local-audit-workspace>\\official-api-text\\4.2-transform_ops.cc.txt",
+      "sha256": "1d25b61e8b60e3ff8c1c7f54cbbb525052d2d72d40619e2de842b889a5b1195c"
+    },
+    {
+      "version": "4.2",
+      "file": "render_internal",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v4.2.0/source/blender/editors/render/render_internal.cc",
+      "path": "<local-audit-workspace>\\official-api-text\\4.2-render_internal.cc.txt",
+      "sha256": "5ead8515f69e18539683ad17c3c60f27467b94916c8852005ba7dc47ec6a9ede"
+    },
+    {
+      "version": "4.2",
+      "file": "editmesh_select",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v4.2.0/source/blender/editors/mesh/editmesh_select.cc",
+      "path": "<local-audit-workspace>\\official-api-text\\4.2-editmesh_select.cc.txt",
+      "sha256": "c865d1c49abc4725bb4d51e424764ea660d0f1ce89b00d7c100a8b0269f306f5"
+    },
+    {
+      "version": "4.2",
+      "file": "editmesh_tools",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v4.2.0/source/blender/editors/mesh/editmesh_tools.cc",
+      "path": "<local-audit-workspace>\\official-api-text\\4.2-editmesh_tools.cc.txt",
+      "sha256": "e7af408a358c8aadd611f3e31376beeff36860328c9fc45c9c046d019348664c"
+    },
+    {
+      "version": "4.2",
+      "file": "object_transform",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v4.2.0/source/blender/editors/object/object_transform.cc",
+      "path": "<local-audit-workspace>\\official-api-text\\4.2-object_transform.cc.txt",
+      "sha256": "4060b50a1ef1c01ee393cb0f2843a0487166b567bb044c9aabfdb4c5971c355c"
+    },
+    {
+      "version": "4.2",
+      "file": "object_edit",
+      "status": "FETCHED",
+      "url": "https://raw.githubusercontent.com/blender/blender/v4.2.0/source/blender/editors/object/object_edit.cc",
+      "path": "<local-audit-workspace>\\official-api-text\\4.2-object_edit.cc.txt",
+      "sha256": "63fab9b14c8520032ff942c258993f73fa19cc0f0d3b9ee8ed35deba6144a8b1"
+    }
+  ],
+  "operators": [
+    {
+      "operator": "mesh.select_all",
+      "slug": "select_all",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "mesh_ops",
+            "editmesh_select"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "mesh_ops",
+            "editmesh_select"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "mesh.extrude_region",
+      "slug": "extrude",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "mesh_ops"
+          ],
+          "official_python_references": []
+        },
+        "4.2": {
+          "c_sources": [
+            "mesh_ops"
+          ],
+          "official_python_references": []
+        }
+      }
+    },
+    {
+      "operator": "mesh.extrude_region_move",
+      "slug": "extrude",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "mesh_ops"
+          ],
+          "official_python_references": []
+        },
+        "4.2": {
+          "c_sources": [
+            "mesh_ops"
+          ],
+          "official_python_references": []
+        }
+      }
+    },
+    {
+      "operator": "mesh.inset",
+      "slug": "inset",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "mesh_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "startup/bl_ui/space_toolsystem_toolbar.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "mesh_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "startup/bl_ui/space_toolsystem_toolbar.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "mesh.bevel",
+      "slug": "bevel",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "mesh_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "startup/bl_ui/space_toolsystem_toolbar.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "mesh_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "startup/bl_ui/space_toolsystem_toolbar.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "mesh.loopcut_slide",
+      "slug": "loop_cut",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "mesh_ops",
+            "transform_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "startup/bl_ui/space_toolsystem_toolbar.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "mesh_ops",
+            "transform_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "startup/bl_ui/space_toolsystem_toolbar.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "mesh.subdivide",
+      "slug": "subdivide",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "mesh_ops",
+            "editmesh_tools"
+          ],
+          "official_python_references": [
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "mesh_ops",
+            "editmesh_tools"
+          ],
+          "official_python_references": [
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "mesh.remove_doubles",
+      "slug": "merge_by_distance",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "mesh_ops",
+            "editmesh_tools"
+          ],
+          "official_python_references": [
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "mesh_ops",
+            "editmesh_tools"
+          ],
+          "official_python_references": [
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "mesh.merge_by_distance",
+      "slug": "merge_by_distance",
+      "versions": {
+        "3.6": {
+          "c_sources": [],
+          "official_python_references": []
+        },
+        "4.2": {
+          "c_sources": [],
+          "official_python_references": []
+        }
+      }
+    },
+    {
+      "operator": "mesh.dissolve_mode",
+      "slug": "dissolve",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "mesh_ops",
+            "editmesh_tools"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "mesh_ops",
+            "editmesh_tools"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "mesh.dissolve_verts",
+      "slug": "dissolve",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "mesh_ops",
+            "editmesh_tools"
+          ],
+          "official_python_references": [
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "mesh_ops",
+            "editmesh_tools"
+          ],
+          "official_python_references": [
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "mesh.dissolve_edges",
+      "slug": "dissolve",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "mesh_ops",
+            "editmesh_tools"
+          ],
+          "official_python_references": [
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "mesh_ops",
+            "editmesh_tools"
+          ],
+          "official_python_references": [
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "mesh.dissolve_faces",
+      "slug": "dissolve",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "mesh_ops",
+            "editmesh_tools"
+          ],
+          "official_python_references": [
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "mesh_ops",
+            "editmesh_tools"
+          ],
+          "official_python_references": [
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "mesh.edge_face_add",
+      "slug": "fill_face",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "mesh_ops",
+            "editmesh_tools"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "mesh_ops",
+            "editmesh_tools"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "mesh.bridge_edge_loops",
+      "slug": "bridge_edge_loops",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "mesh_ops",
+            "editmesh_tools"
+          ],
+          "official_python_references": [
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "mesh_ops",
+            "editmesh_tools"
+          ],
+          "official_python_references": [
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "mesh.normals_make_consistent",
+      "slug": "recalculate_normals",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "mesh_ops",
+            "editmesh_tools"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "mesh_ops",
+            "editmesh_tools"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "mesh.separate",
+      "slug": "separate",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "mesh_ops",
+            "editmesh_tools"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "mesh_ops",
+            "editmesh_tools"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "mesh.loop_multi_select",
+      "slug": "loop_select",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "mesh_ops",
+            "editmesh_select"
+          ],
+          "official_python_references": [
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "mesh_ops",
+            "editmesh_select"
+          ],
+          "official_python_references": [
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "transform.translate",
+      "slug": "move",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "mesh_ops",
+            "object_ops",
+            "transform_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py",
+            "startup/bl_ui/properties_mask_common.py",
+            "startup/bl_ui/space_clip.py",
+            "startup/bl_ui/space_graph.py",
+            "startup/bl_ui/space_image.py",
+            "startup/bl_ui/space_nla.py",
+            "startup/bl_ui/space_node.py",
+            "startup/bl_ui/space_sequencer.py",
+            "startup/bl_ui/space_toolsystem_toolbar.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "mesh_ops",
+            "object_ops",
+            "transform_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py",
+            "startup/bl_ui/properties_mask_common.py",
+            "startup/bl_ui/space_clip.py",
+            "startup/bl_ui/space_graph.py",
+            "startup/bl_ui/space_image.py",
+            "startup/bl_ui/space_nla.py",
+            "startup/bl_ui/space_node.py",
+            "startup/bl_ui/space_sequencer.py",
+            "startup/bl_ui/space_toolsystem_toolbar.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "transform.rotate",
+      "slug": "rotate",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "transform_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py",
+            "startup/bl_ui/properties_mask_common.py",
+            "startup/bl_ui/space_clip.py",
+            "startup/bl_ui/space_graph.py",
+            "startup/bl_ui/space_image.py",
+            "startup/bl_ui/space_node.py",
+            "startup/bl_ui/space_sequencer.py",
+            "startup/bl_ui/space_toolsystem_toolbar.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "transform_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py",
+            "startup/bl_ui/properties_mask_common.py",
+            "startup/bl_ui/space_clip.py",
+            "startup/bl_ui/space_graph.py",
+            "startup/bl_ui/space_image.py",
+            "startup/bl_ui/space_node.py",
+            "startup/bl_ui/space_sequencer.py",
+            "startup/bl_ui/space_toolsystem_toolbar.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "transform.resize",
+      "slug": "scale",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "transform_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py",
+            "startup/bl_ui/properties_mask_common.py",
+            "startup/bl_ui/space_clip.py",
+            "startup/bl_ui/space_graph.py",
+            "startup/bl_ui/space_image.py",
+            "startup/bl_ui/space_node.py",
+            "startup/bl_ui/space_sequencer.py",
+            "startup/bl_ui/space_toolsystem_toolbar.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "transform_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py",
+            "startup/bl_ui/properties_mask_common.py",
+            "startup/bl_ui/space_clip.py",
+            "startup/bl_ui/space_graph.py",
+            "startup/bl_ui/space_image.py",
+            "startup/bl_ui/space_node.py",
+            "startup/bl_ui/space_sequencer.py",
+            "startup/bl_ui/space_toolsystem_toolbar.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "object.transform_apply",
+      "slug": "apply_transform",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "object_ops",
+            "object_transform"
+          ],
+          "official_python_references": [
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "object_ops",
+            "object_transform"
+          ],
+          "official_python_references": [
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "object.duplicate_move",
+      "slug": "duplicate",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "object_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "object_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "object.join",
+      "slug": "object_join",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "object_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "object_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "object.parent_set",
+      "slug": "object_parent",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "object_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "object_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "object.origin_set",
+      "slug": "object_origin",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "object_ops",
+            "object_transform"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "object_ops",
+            "object_transform"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "object.shade_smooth",
+      "slug": "object_shade_smooth",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "object_ops",
+            "object_edit"
+          ],
+          "official_python_references": [
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "object_ops",
+            "object_edit"
+          ],
+          "official_python_references": [
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "object.convert",
+      "slug": "object_convert",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "object_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "object_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "object.hide_view_set",
+      "slug": "object_hide",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "object_ops",
+            "object_edit"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "object_ops",
+            "object_edit"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "view3d.view_selected",
+      "slug": "frame_selected",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "view3d_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "view3d_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "view3d.view_all",
+      "slug": "frame_all",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "view3d_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "view3d_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "view3d.view_camera",
+      "slug": "camera_view",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "view3d_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "view3d_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "view3d.localview",
+      "slug": "view_local",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "view3d_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "view3d_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "view3d.toggle_xray",
+      "slug": "xray",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "view3d_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "view3d_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py",
+            "startup/bl_ui/space_view3d.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "sculpt.dynamic_topology_toggle",
+      "slug": "sculpt_dyntopo",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "sculpt_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py",
+            "startup/bl_ui/space_view3d_toolbar.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "sculpt_ops"
+          ],
+          "official_python_references": [
+            "startup/bl_ui/space_view3d.py",
+            "startup/bl_ui/space_view3d_toolbar.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "object.voxel_remesh",
+      "slug": "sculpt_voxel_remesh",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "object_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py",
+            "startup/bl_ui/properties_data_mesh.py",
+            "startup/bl_ui/space_view3d_toolbar.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "object_ops"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py",
+            "startup/bl_ui/properties_data_mesh.py",
+            "startup/bl_ui/space_view3d_toolbar.py"
+          ]
+        }
+      }
+    },
+    {
+      "operator": "render.render",
+      "slug": "render_image",
+      "versions": {
+        "3.6": {
+          "c_sources": [
+            "render_internal"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py",
+            "startup/bl_ui/space_topbar.py"
+          ]
+        },
+        "4.2": {
+          "c_sources": [
+            "render_internal"
+          ],
+          "official_python_references": [
+            "presets/keyconfig/keymap_data/blender_default.py",
+            "presets/keyconfig/keymap_data/industry_compatible_data.py",
+            "startup/bl_ui/space_topbar.py"
+          ]
+        }
+      }
+    }
+  ],
+  "properties": [
+    {
+      "owner": "Object",
+      "property": "location",
+      "versions": {
+        "3.6": {
+          "file": "rna_object",
+          "owner_definition_lines": [
+            3218
+          ],
+          "property_definition_lines": [
+            3367
+          ]
+        },
+        "4.2": {
+          "file": "rna_object",
+          "owner_definition_lines": [
+            3064
+          ],
+          "property_definition_lines": [
+            3213
+          ]
+        }
+      }
+    },
+    {
+      "owner": "Object",
+      "property": "rotation_euler",
+      "versions": {
+        "3.6": {
+          "file": "rna_object",
+          "owner_definition_lines": [
+            3218
+          ],
+          "property_definition_lines": [
+            3393
+          ]
+        },
+        "4.2": {
+          "file": "rna_object",
+          "owner_definition_lines": [
+            3064
+          ],
+          "property_definition_lines": [
+            3239
+          ]
+        }
+      }
+    },
+    {
+      "owner": "Object",
+      "property": "scale",
+      "versions": {
+        "3.6": {
+          "file": "rna_object",
+          "owner_definition_lines": [
+            3218
+          ],
+          "property_definition_lines": [
+            3407
+          ]
+        },
+        "4.2": {
+          "file": "rna_object",
+          "owner_definition_lines": [
+            3064
+          ],
+          "property_definition_lines": [
+            3253
+          ]
+        }
+      }
+    },
+    {
+      "owner": "BevelModifier",
+      "property": "width",
+      "versions": {
+        "3.6": {
+          "file": "rna_modifier",
+          "owner_definition_lines": [
+            4124
+          ],
+          "property_definition_lines": [
+            2502,
+            4132
+          ]
+        },
+        "4.2": {
+          "file": "rna_modifier",
+          "owner_definition_lines": [
+            4791
+          ],
+          "property_definition_lines": [
+            3155,
+            4799
+          ]
+        }
+      }
+    },
+    {
+      "owner": "BevelModifier",
+      "property": "segments",
+      "versions": {
+        "3.6": {
+          "file": "rna_modifier",
+          "owner_definition_lines": [
+            4124
+          ],
+          "property_definition_lines": [
+            4146
+          ]
+        },
+        "4.2": {
+          "file": "rna_modifier",
+          "owner_definition_lines": [
+            4791
+          ],
+          "property_definition_lines": [
+            4813,
+            9721,
+            10290
+          ]
+        }
+      }
+    },
+    {
+      "owner": "SubsurfModifier",
+      "property": "levels",
+      "versions": {
+        "3.6": {
+          "file": "rna_modifier",
+          "owner_definition_lines": [
+            1731
+          ],
+          "property_definition_lines": [
+            1747,
+            1939
+          ]
+        },
+        "4.2": {
+          "file": "rna_modifier",
+          "owner_definition_lines": [
+            2382
+          ],
+          "property_definition_lines": [
+            2398,
+            2591
+          ]
+        }
+      }
+    },
+    {
+      "owner": "SubsurfModifier",
+      "property": "render_levels",
+      "versions": {
+        "3.6": {
+          "file": "rna_modifier",
+          "owner_definition_lines": [
+            1731
+          ],
+          "property_definition_lines": [
+            1754,
+            1951
+          ]
+        },
+        "4.2": {
+          "file": "rna_modifier",
+          "owner_definition_lines": [
+            2382
+          ],
+          "property_definition_lines": [
+            2405,
+            2603
+          ]
+        }
+      }
+    },
+    {
+      "owner": "SolidifyModifier",
+      "property": "thickness",
+      "versions": {
+        "3.6": {
+          "file": "rna_modifier",
+          "owner_definition_lines": [
+            4634
+          ],
+          "property_definition_lines": [
+            4648,
+            6301
+          ]
+        },
+        "4.2": {
+          "file": "rna_modifier",
+          "owner_definition_lines": [
+            5304
+          ],
+          "property_definition_lines": [
+            5318,
+            6969,
+            8881,
+            9467,
+            10418,
+            10460
+          ]
+        }
+      }
+    },
+    {
+      "owner": "DecimateModifier",
+      "property": "ratio",
+      "versions": {
+        "3.6": {
+          "file": "rna_modifier",
+          "owner_definition_lines": [
+            2282
+          ],
+          "property_definition_lines": [
+            2296
+          ]
+        },
+        "4.2": {
+          "file": "rna_modifier",
+          "owner_definition_lines": [
+            2934
+          ],
+          "property_definition_lines": [
+            2949
+          ]
+        }
+      }
+    },
+    {
+      "owner": "BooleanModifier",
+      "property": "operation",
+      "versions": {
+        "3.6": {
+          "file": "rna_modifier",
+          "owner_definition_lines": [
+            2784
+          ],
+          "property_definition_lines": [
+            2806
+          ]
+        },
+        "4.2": {
+          "file": "rna_modifier",
+          "owner_definition_lines": [
+            3444
+          ],
+          "property_definition_lines": [
+            3466
+          ]
+        }
+      }
+    },
+    {
+      "owner": "ToolSettings",
+      "property": "transform_pivot_point",
+      "versions": {
+        "3.6": {
+          "file": "rna_scene",
+          "owner_definition_lines": [
+            3097
+          ],
+          "property_definition_lines": [
+            3301
+          ]
+        },
+        "4.2": {
+          "file": "rna_scene",
+          "owner_definition_lines": [
+            3239
+          ],
+          "property_definition_lines": [
+            3454
+          ]
+        }
+      }
+    },
+    {
+      "owner": "RenderSettings",
+      "property": "engine",
+      "versions": {
+        "3.6": {
+          "file": "rna_scene",
+          "owner_definition_lines": [
+            6365
+          ],
+          "property_definition_lines": [
+            6945
+          ]
+        },
+        "4.2": {
+          "file": "rna_scene",
+          "owner_definition_lines": [
+            6767
+          ],
+          "property_definition_lines": [
+            7355
+          ]
+        }
+      }
+    },
+    {
+      "owner": "ColorManagedViewSettings",
+      "property": "view_transform",
+      "versions": {
+        "3.6": {
+          "file": "rna_color",
+          "owner_definition_lines": [
+            1223
+          ],
+          "property_definition_lines": [
+            1239
+          ]
+        },
+        "4.2": {
+          "file": "rna_color",
+          "owner_definition_lines": [
+            1259
+          ],
+          "property_definition_lines": [
+            1275
+          ]
+        }
+      }
+    },
+    {
+      "owner": "ColorManagedViewSettings",
+      "property": "exposure",
+      "versions": {
+        "3.6": {
+          "file": "rna_color",
+          "owner_definition_lines": [
+            1223
+          ],
+          "property_definition_lines": [
+            1249
+          ]
+        },
+        "4.2": {
+          "file": "rna_color",
+          "owner_definition_lines": [
+            1259
+          ],
+          "property_definition_lines": [
+            1285
+          ]
+        }
+      }
+    }
+  ],
+  "modifiers": [
+    {
+      "type": "SUBSURF",
+      "slug": "modifier_subdivision",
+      "versions": {
+        "3.6": {
+          "enum_lines": []
+        },
+        "4.2": {
+          "enum_lines": []
+        }
+      }
+    },
+    {
+      "type": "MIRROR",
+      "slug": "modifier_mirror",
+      "versions": {
+        "3.6": {
+          "enum_lines": []
+        },
+        "4.2": {
+          "enum_lines": []
+        }
+      }
+    },
+    {
+      "type": "SOLIDIFY",
+      "slug": "modifier_solidify",
+      "versions": {
+        "3.6": {
+          "enum_lines": [
+            171
+          ]
+        },
+        "4.2": {
+          "enum_lines": [
+            211
+          ]
+        }
+      }
+    },
+    {
+      "type": "BEVEL",
+      "slug": "modifier_bevel",
+      "versions": {
+        "3.6": {
+          "enum_lines": []
+        },
+        "4.2": {
+          "enum_lines": []
+        }
+      }
+    },
+    {
+      "type": "BOOLEAN",
+      "slug": "modifier_boolean",
+      "versions": {
+        "3.6": {
+          "enum_lines": []
+        },
+        "4.2": {
+          "enum_lines": []
+        }
+      }
+    },
+    {
+      "type": "REMESH",
+      "slug": "modifier_remesh",
+      "versions": {
+        "3.6": {
+          "enum_lines": []
+        },
+        "4.2": {
+          "enum_lines": []
+        }
+      }
+    },
+    {
+      "type": "DECIMATE",
+      "slug": "modifier_decimate",
+      "versions": {
+        "3.6": {
+          "enum_lines": []
+        },
+        "4.2": {
+          "enum_lines": []
+        }
+      }
+    },
+    {
+      "type": "ARMATURE",
+      "slug": "modifier_armature",
+      "versions": {
+        "3.6": {
+          "enum_lines": [
+            4409
+          ]
+        },
+        "4.2": {
+          "enum_lines": [
+            5078
+          ]
+        }
+      }
+    }
+  ]
+}
