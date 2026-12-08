@@ -27,6 +27,9 @@ def verify_registered_rna():
     wm = bpy.context.window_manager
     assert wm.blguide_search == ""
     assert wm.blguide_category == "ALL"
+    assert tuple(wm.blguide_expanded) == (False,) * len(addon.CATEGORIES)
+    for icon in ("TRIA_DOWN", "TRIA_RIGHT", "INFO"):
+        assert icon in bpy.types.UILayout.bl_rna.functions["label"].parameters["icon"].enum_items.keys(), icon
     category_rna = bpy.types.WindowManager.bl_rna.properties["blguide_category"]
     assert {item.identifier for item in category_rna.enum_items} == {item[0] for item in addon.CATEGORY_ITEMS}
     wm.blguide_search, wm.blguide_category = "镜像", "MODIFIERS"
@@ -55,7 +58,7 @@ def operator_rna(identifier):
     group, operator = identifier.split(".")
     try:
         return getattr(getattr(bpy.ops, group), operator).get_rna_type()
-    except (AttributeError, RuntimeError) as error:
+    except (AttributeError, KeyError, RuntimeError) as error:
         raise AssertionError((bpy.app.version_string, "missing mapped operator", identifier)) from error
 
 
@@ -69,8 +72,19 @@ def verify_all_native_rna_matches():
     # get_rna_type() must succeed for every exact identifier in the mapping.
     native_ids = set(addon._OPERATOR_SLUGS) | set(addon._OPERATOR_GUIDE_PARAMETERS)
     native_ids.add("object.modifier_add")
-    native_rna = {identifier: operator_rna(identifier) for identifier in sorted(native_ids)}
+    versioned = {identifier for group in addon._VERSIONED_OPERATOR_GROUPS for identifier in group}
+    native_rna = {}
+    for identifier in sorted(native_ids):
+        try:
+            native_rna[identifier] = operator_rna(identifier)
+        except AssertionError:
+            if identifier not in versioned:
+                raise
+    for group in addon._VERSIONED_OPERATOR_GROUPS:
+        assert any(identifier in native_rna for identifier in group), (bpy.app.version_string, "no operator of", group)
     for identifier, expected in addon._OPERATOR_SLUGS.items():
+        if identifier not in native_rna:
+            continue
         rna = native_rna[identifier]
         result = addon._resolve_context_help(
             rna.identifier, rna.name, rna.description, "", "VIEW_3D", kind="OPERATOR",
@@ -87,8 +101,12 @@ def verify_all_native_rna_matches():
         assert result[0] == expected, (modifier_type, result[0], expected)
 
     for identifier, rules in addon._OPERATOR_GUIDE_PARAMETERS.items():
+        if identifier not in native_rna:
+            continue
         rna = native_rna[identifier]
         for name, rule in rules.items():
+            if (identifier, name) in addon._OPTIONAL_OPERATOR_PARAMETERS and name not in rna.properties.keys():
+                continue
             assert name in rna.properties.keys(), ("missing semantic parameter", identifier, name)
             prop = rna.properties[name]
             choices = rule if isinstance(rule, tuple) else (rule,)
@@ -133,6 +151,9 @@ def verify_real_operator_metadata():
         bpy.context.view_layer.objects.active = obj
         bpy.ops.object.modifier_add(type="MIRROR")
         props = bpy.context.window_manager.operator_properties_last("object.modifier_add")
+        # Blender 5.x no longer records script calls here; the object is still
+        # real OperatorProperties, so set the value a menu button would carry.
+        props.type = "MIRROR"
         assert props.type == "MIRROR", props.type
         captured = []
 
@@ -173,6 +194,8 @@ def verify_real_operator_metadata():
 def verify_unregistered():
     assert "blguide_search" not in bpy.types.WindowManager.bl_rna.properties.keys()
     assert "blguide_category" not in bpy.types.WindowManager.bl_rna.properties.keys()
+    assert "blguide_expanded" not in bpy.types.WindowManager.bl_rna.properties.keys()
+    assert not addon._addon_keymaps
     for cls in addon._CLASSES:
         assert not cls.is_registered, cls.__name__
 

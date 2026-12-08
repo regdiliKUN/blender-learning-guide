@@ -26,9 +26,9 @@ class LayoutRecorder:
     def label(self, *, text="", icon="NONE"):
         self.calls.append(("label", text, icon))
 
-    def prop(self, data, property, *, text="", icon="NONE"):
+    def prop(self, data, property, *, text="", icon="NONE", index=-1, emboss=True):
         getattr(data, property)
-        self.calls.append(("prop", property, text, icon))
+        self.calls.append(("prop", property, text, icon) if index < 0 else ("prop", property, text, icon, index))
 
     def separator(self):
         self.calls.append(("separator",))
@@ -120,6 +120,7 @@ class AddonTest(unittest.TestCase):
         self.bpy.props = types.ModuleType("bpy.props")
         self.bpy.props.StringProperty = lambda **kwargs: PropertyDefinition("STRING", **kwargs)
         self.bpy.props.EnumProperty = enum_property
+        self.bpy.props.BoolVectorProperty = lambda **kwargs: PropertyDefinition("BOOLVECTOR", **kwargs)
         self.bpy.utils = types.SimpleNamespace(register_class=register_class, unregister_class=unregister_class)
         self.module_patch = mock.patch.dict(sys.modules, {"bpy": self.bpy, "bpy.props": self.bpy.props})
         self.module_patch.start()
@@ -132,7 +133,7 @@ class AddonTest(unittest.TestCase):
     def assert_clean_registration(self):
         self.assertEqual(self.registered, [])
         self.assertEqual(self.bpy.types.UI_MT_button_context_menu.callbacks, [])
-        for name in ("blguide_search", "blguide_category"):
+        for name in ("blguide_search", "blguide_category", "blguide_expanded"):
             self.assertFalse(hasattr(self.bpy.types.WindowManager, name), name)
 
     def menu_operator(self, context):
@@ -210,9 +211,9 @@ class AddonTest(unittest.TestCase):
         title, _, calls = self.popup_for_context(context)
         text = "\n".join(call[1] for call in calls if call[0] == "label")
         self.assertEqual(title, "原始属性")
-        for original in ("原始属性说明", "OriginalOwner", "NODE_EDITOR"):
+        for original in ("原始属性说明", "OriginalOwner", "节点编辑器"):
             self.assertIn(original, text)
-        self.assertNotIn("CONSOLE", text)
+        self.assertNotIn("Python 控制台", text)
 
     def test_property_help_requires_its_actual_rna_owner(self):
         for owner in ("Object", "ShaderNodeMapping"):
@@ -332,9 +333,10 @@ class AddonTest(unittest.TestCase):
                     popup = self.popup_for_context(context)
                     self.assertEqual(popup[0], title if area == "VIEW_3D" else "原始按钮")
 
-    def panel_calls(self, query="", category="ALL"):
+    def panel_calls(self, query="", category="ALL", expanded=True):
         layout = LayoutRecorder(module=self.addon)
-        wm = types.SimpleNamespace(blguide_search=query, blguide_category=category)
+        wm = types.SimpleNamespace(blguide_search=query, blguide_category=category,
+                                   blguide_expanded=[expanded] * len(self.addon.CATEGORIES))
         self.addon.BLGUIDE_PT_learning_panel.draw(types.SimpleNamespace(layout=layout),
             types.SimpleNamespace(window_manager=wm))
         return layout.calls
@@ -349,6 +351,77 @@ class AddonTest(unittest.TestCase):
         calls = self.panel_calls(query="a keyword absent from all guides")
         self.assertFalse(any(call[0] == "operator" for call in calls))
         self.assertTrue(any(call[0] == "label" and "没有匹配项" in call[1] for call in calls))
+
+    def test_unfiltered_panel_starts_folded_by_category(self):
+        calls = self.panel_calls(expanded=False)
+        self.assertFalse(any(call[0] == "operator" for call in calls))
+        toggles = [call for call in calls if call[0] == "prop" and call[1] == "blguide_expanded"]
+        self.assertEqual([call[4] for call in toggles], list(range(len(self.addon.CATEGORIES))))
+        self.assertTrue(all(call[3] == "TRIA_RIGHT" for call in toggles))
+        # A search ignores folding so matches are never hidden.
+        calls = self.panel_calls(query="mirror", expanded=False)
+        self.assertIn("blguide.help_modifier_mirror", [call[1] for call in calls if call[0] == "operator"])
+
+    def test_english_interface_names_find_guides(self):
+        for query, slug in (("loop cut", "loop_cut"), ("Subdivision Surface", "modifier_subdivision"),
+                            ("x-ray", "xray"), ("insert keyframe", "keyframe")):
+            with self.subTest(query=query):
+                calls = self.panel_calls(query=query)
+                self.assertIn("blguide.help_" + slug, [call[1] for call in calls if call[0] == "operator"])
+        self.assertEqual(set(self.addon.ENGLISH_TERMS), {item[0] for item in self.addon.ITEMS})
+
+    def test_tooltip_does_not_repeat_note_prefix(self):
+        for cls in self.addon._HELP_CLASSES:
+            with self.subTest(cls=cls.__name__):
+                self.assertNotIn("注意：注意", cls.bl_description)
+
+    def test_wrap_never_starts_a_line_with_closing_punctuation(self):
+        text = "非均匀缩放可能影响厚度、倒角与物理模拟；需要时应用缩放。"
+        for width in range(6, 60):
+            lines = self.addon._wrapped(text, width)
+            with self.subTest(width=width):
+                self.assertEqual("".join(lines), text)
+                self.assertTrue(all(line[0] not in self.addon._NO_LINE_START for line in lines if line))
+                self.assertTrue(all(sum(self.addon._character_columns(c) for c in line) <= width for line in lines))
+
+    def test_fallback_names_the_editor_in_chinese(self):
+        item = self.addon._resolve_context_help("unknown.op", "Thing", "", "", "VIEW_3D", kind="OPERATOR")
+        self.assertIn("3D 视图", item[5])
+        self.assertNotIn("VIEW_3D", item[5])
+
+    def test_loop_select_guides_cover_blender_4_and_5(self):
+        for identifier in ("MESH_OT_loop_multi_select", "MESH_OT_select_edge_loop_multi", "MESH_OT_loop_select"):
+            with self.subTest(identifier=identifier):
+                popup = self.popup_for_context(self.operator_context(identifier))
+                self.assertEqual(popup[0], "循环选择")
+        # Blender 5 loop_select has no ring parameter: capture must not fail.
+        operator = types.SimpleNamespace(bl_rna=types.SimpleNamespace(
+            identifier="MESH_OT_loop_select", name="Loop Select", description="",
+            properties=types.SimpleNamespace(keys=lambda: ["extend", "deselect"])))
+        context = types.SimpleNamespace(button_operator=operator, button_prop=None, button_pointer=None,
+            area=types.SimpleNamespace(type="VIEW_3D"), mode="EDIT_MESH")
+        self.assertEqual(self.popup_for_context(context)[0], "循环选择")
+        # A 4.x ring variant keeps native help.
+        self.assertEqual(self.popup_for_context(self.operator_context("MESH_OT_loop_select", ring=True))[0], "原始按钮")
+
+    def test_hovered_property_hotkey(self):
+        class Struct:
+            def __init__(self, identifier, props):
+                self.bl_rna = types.SimpleNamespace(identifier=identifier, properties=props)
+
+            def path_resolve(self, path):
+                return modifier
+        prop = types.SimpleNamespace(identifier="width", name="Width", description="Bevel width")
+        modifier = Struct("BevelModifier", {"width": prop})
+        obj = Struct("Object", {"scale": types.SimpleNamespace(identifier="scale", name="Scale", description="")})
+        for value, title in (((obj, "scale", 0), "物体缩放"), ((obj, 'modifiers["Bevel"].width', -1), "倒角修改器宽度"),
+                             (None, "这里没有可识别的属性")):
+            with self.subTest(title=title):
+                wm = PopupWindowManager(self.addon)
+                context = types.SimpleNamespace(property=value, window_manager=wm,
+                                                area=types.SimpleNamespace(type="PROPERTIES"))
+                self.addon.BLGUIDE_OT_explain_hovered.execute(types.SimpleNamespace(), context)
+                self.assertEqual(wm.popups[0][0], title)
 
     def test_every_help_operator_draws_its_popup(self):
         for item, cls in zip(self.addon.ITEMS, self.addon._HELP_CLASSES):

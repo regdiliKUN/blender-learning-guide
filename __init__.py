@@ -3,10 +3,10 @@
 bl_info = {
     "name": "Blender Learning Guide（中文学习指南）",
     "author": "Blender Learning Guide contributors",
-    "version": (0, 1, 3),
+    "version": (0, 1, 4),
     "blender": (3, 6, 0),
     "location": "3D 视图 → 侧栏 N → 学习指南",
-    "description": "通过悬停提示和分步弹窗学习 Blender 常用功能",
+    "description": "通过悬停提示、Ctrl+F1 和分步弹窗学习 Blender 常用功能",
     "category": "3D View",
 }
 
@@ -14,7 +14,7 @@ import bpy
 import json
 import re
 import unicodedata
-from bpy.props import EnumProperty, StringProperty
+from bpy.props import BoolVectorProperty, EnumProperty, StringProperty
 
 # id, group, label, icon, summary, steps, notes
 ITEMS = [
@@ -120,6 +120,57 @@ CATEGORY_ITEMS = tuple(
 )
 
 
+# English names as shown in Blender's default (English) interface, so the
+# search box also finds a guide by the menu or tool name a tutorial uses.
+ENGLISH_TERMS = {
+    "select_all": "select all none deselect", "move": "move grab translate", "rotate": "rotate",
+    "scale": "scale resize", "pivot_point": "pivot point", "transform_orientation": "transform orientation global local normal",
+    "apply_transform": "apply transform location rotation scale", "duplicate": "duplicate objects linked",
+    "undo_redo": "undo redo history", "search_menu": "menu search operator search f3",
+    "edit_mode": "edit mode tab", "extrude": "extrude region", "inset": "inset faces", "bevel": "bevel edges vertices",
+    "loop_cut": "loop cut and slide", "subdivide": "subdivide", "merge_by_distance": "merge by distance remove doubles weld",
+    "dissolve": "dissolve vertices edges faces", "fill_face": "fill new face from edges",
+    "bridge_edge_loops": "bridge edge loops", "recalculate_normals": "recalculate outside normals flip",
+    "separate": "separate selection loose parts", "loop_select": "loop select edge loops select loops",
+    "sculpt_mode": "sculpt mode", "sculpt_draw": "draw brush", "sculpt_clay": "clay strips brush",
+    "sculpt_smooth": "smooth brush", "sculpt_grab": "grab brush", "sculpt_mask": "mask brush clear mask",
+    "sculpt_face_sets": "face sets", "sculpt_dyntopo": "dynamic topology dyntopo", "sculpt_voxel_remesh": "voxel remesh",
+    "sculpt_symmetry": "symmetry mirror sculpt", "sculpt_mask_extract": "mask extract",
+    "modifier_subdivision": "subdivision surface subsurf modifier", "modifier_mirror": "mirror modifier",
+    "modifier_solidify": "solidify modifier thickness", "modifier_bevel": "bevel modifier",
+    "modifier_boolean": "boolean modifier union difference intersect", "modifier_remesh": "remesh modifier",
+    "modifier_decimate": "decimate modifier collapse", "modifier_armature": "armature modifier",
+    "modifier_order": "modifier stack order", "object_join": "join objects", "object_parent": "parent set clear parent",
+    "object_origin": "set origin", "object_shade_smooth": "shade smooth flat auto smooth",
+    "object_convert": "convert to mesh", "object_hide": "hide unhide show hidden", "collection": "collection outliner move to collection",
+    "frame_selected": "frame selected view selected", "frame_all": "frame all view all home", "camera_view": "camera view",
+    "view_local": "local view isolate", "xray": "x-ray xray toggle", "wireframe": "wireframe shading",
+    "selection_modes": "vertex edge face select mode", "material_slot": "material slot assign",
+    "material_preview": "material preview shading", "render_preview": "rendered viewport shading",
+    "render_image": "render image f12", "render_engine": "render engine eevee cycles workbench",
+    "world_shader": "world background environment hdri", "color_management": "color management view transform exposure filmic agx",
+    "uv_unwrap": "uv unwrap seams", "keyframe": "insert keyframe", "play_animation": "play animation playback",
+    "timeline": "timeline frame", "armature_pose": "pose mode armature", "parent_armature": "armature deform automatic weights",
+    "shape_key": "shape keys", "graph_editor": "graph editor f-curve curves",
+}
+
+# Raw editor identifiers are shown in the fallback text; translate the common ones.
+AREA_NAMES = {
+    "VIEW_3D": "3D 视图", "PROPERTIES": "属性编辑器", "OUTLINER": "大纲视图", "IMAGE_EDITOR": "图像 / UV 编辑器",
+    "NODE_EDITOR": "节点编辑器", "SEQUENCE_EDITOR": "视频序列编辑器", "GRAPH_EDITOR": "曲线编辑器",
+    "DOPESHEET_EDITOR": "动画摄影表 / 时间线", "NLA_EDITOR": "非线性动画", "TEXT_EDITOR": "文本编辑器",
+    "CONSOLE": "Python 控制台", "INFO": "信息", "TOPBAR": "顶栏", "STATUSBAR": "状态栏",
+    "FILE_BROWSER": "文件浏览器", "PREFERENCES": "偏好设置", "SPREADSHEET": "电子表格", "CLIP_EDITOR": "影片剪辑编辑器",
+}
+
+# Never start a wrapped line with closing punctuation.
+_NO_LINE_START = set("，。；：、！？）》」』”’…,.;:!?)]}")
+
+
+def _area_name(area):
+    return AREA_NAMES.get(area, area) if area else "未识别"
+
+
 def _character_columns(character):
     # Approximate display width without importing a font library. Combining
     # marks stay with their base character instead of starting the next line.
@@ -152,6 +203,11 @@ def _wrapped(text, width=54):
                 break
             if not character.isspace() and word_break is not None and word_break[1] >= width // 2:
                 cut = word_break[0]
+            # A line must not start with closing punctuation such as "。": carry
+            # the preceding glyph down with it instead of exceeding the width.
+            for _ in range(2):
+                if cut > 1 and cut < len(paragraph) and paragraph[cut] in _NO_LINE_START:
+                    cut -= 1
             lines.append(paragraph[:cut].rstrip())
             paragraph = paragraph[cut:].lstrip()
     return lines
@@ -199,6 +255,8 @@ _OPERATOR_SLUGS = {
     "mesh.dissolve_faces": "dissolve", "mesh.edge_face_add": "fill_face",
     "mesh.bridge_edge_loops": "bridge_edge_loops", "mesh.normals_make_consistent": "recalculate_normals",
     "mesh.separate": "separate", "mesh.loop_multi_select": "loop_select",
+    # Blender 5.0 renamed Select Loops > Edge Loops; Alt+click is mesh.loop_select.
+    "mesh.select_edge_loop_multi": "loop_select", "mesh.loop_select": "loop_select",
     "transform.translate": "move", "transform.rotate": "rotate", "transform.resize": "scale",
     "object.transform_apply": "apply_transform", "object.duplicate_move": "duplicate",
     "object.join": "object_join", "object.parent_set": "object_parent",
@@ -229,8 +287,14 @@ _OPERATOR_GUIDE_PARAMETERS = {
     "mesh.normals_make_consistent": {"inside": False},
     "object.hide_view_set": {"unselected": False},
     "mesh.loop_multi_select": {"ring": False},
+    # Blender 4.x exposes ring on loop_select; 5.x moved ring selection elsewhere.
+    "mesh.loop_select": {"ring": False},
     "object.origin_set": {"type": "ORIGIN_GEOMETRY"},
 }
+# Operators/parameters that exist only in some supported Blender series.
+# Each group must have at least one member in any supported version.
+_VERSIONED_OPERATOR_GROUPS = (("mesh.loop_multi_select", "mesh.select_edge_loop_multi"),)
+_OPTIONAL_OPERATOR_PARAMETERS = {("mesh.loop_select", "ring")}
 _TRANSFORM_OPERATORS = {"transform.translate", "transform.rotate", "transform.resize"}
 _ITEMS_BY_SLUG = {item[0]: item for item in ITEMS}
 
@@ -330,8 +394,13 @@ def _context_button_metadata(context):
                 # parameters. Keep an unsupported sentinel until every value
                 # is captured, so an exception cannot select a default guide.
                 data["parameters"] = "null"
+                rna_properties = getattr(getattr(operator, "bl_rna", None), "properties", None)
+                present = (lambda name: True) if rna_properties is None else (
+                    lambda name: name in rna_properties.keys())
+                # A parameter missing from this Blender version cannot select
+                # another variant; the default guide applies.
                 data["parameters"] = json.dumps({
-                    name: getattr(operator, name) for name in defaults
+                    name: getattr(operator, name) for name in defaults if present(name)
                 }, sort_keys=True)
     except (AttributeError, TypeError, RuntimeError, ReferenceError):
         pass
@@ -403,7 +472,7 @@ def _resolve_context_help(key, label, description, owner, area, operator_type=""
     summary = description.strip() or "此 Blender 控件的专属中文说明尚未收录。请结合所在编辑器、面板名称和当前模式判断其作用。"
     if owner:
         summary = f"{summary} 所属数据：{owner}。"
-    steps = f"所在编辑器：{area or '未识别'}。查看控件自带提示，并先在保存副本或小范围选择上试用。"
+    steps = f"所在编辑器：{_area_name(area)}。查看控件自带提示，并先在保存副本或小范围选择上试用。"
     notes = "不同模式和数据类型下，同一属性或操作可能有不同效果；不确定时先保存文件。"
     return ("context_button", "Blender 原生控件", title, "QUESTION", summary, steps, notes)
 
@@ -444,6 +513,77 @@ def _draw_button_context_menu(self, context):
         setattr(op, "help_" + name, value)
 
 
+HOTKEY_TYPE, HOTKEY_LABEL = "F1", "Ctrl+F1"
+
+
+def _hovered_property(context):
+    """(owner RNA identifier, property identifier, label, description) or None.
+
+    ``context.property`` is set while a key is pressed over a property button
+    (Blender 3.x+). Operator buttons expose nothing comparable outside their
+    context menu, so those keep the right-click entry.
+    """
+    try:
+        value = getattr(context, "property", None)
+    except (AttributeError, TypeError, RuntimeError, ReferenceError):
+        return None
+    if not value or len(value) < 2:
+        return None
+    owner, path = value[0], value[1]
+    try:
+        struct, name = owner, path
+        if "." in path:
+            struct_path, name = path.rsplit(".", 1)
+            struct = owner.path_resolve(struct_path)
+        name = re.sub(r"\[.*\]$", "", name)
+        prop = struct.bl_rna.properties[name]
+        return (struct.bl_rna.identifier, prop.identifier, prop.name, prop.description)
+    except (AttributeError, KeyError, TypeError, ValueError, RuntimeError, ReferenceError):
+        return None
+
+
+class BLGUIDE_OT_explain_hovered(bpy.types.Operator):
+    bl_idname = "blguide.explain_hovered"
+    bl_label = "说明鼠标下的属性"
+    bl_description = "显示鼠标所指 Blender 原生属性的中文说明"
+    bl_options = {'INTERNAL'}
+
+    def execute(self, context):
+        found = _hovered_property(context)
+        area = getattr(getattr(context, "area", None), "type", "")
+        if found is None:
+            _show_detail(context, ("context_hint", "学习指南", "这里没有可识别的属性", "QUESTION",
+                f"{HOTKEY_LABEL} 只认得属性（数值框、勾选框、下拉框等）。",
+                "按钮和菜单命令：在它上面右键，选择「说明此控件」。也可以在侧栏学习指南里搜索。",
+                "插件不会执行任何操作，只显示说明。"))
+            return {'CANCELLED'}
+        owner, key, label, description = found
+        _show_detail(context, _resolve_context_help(key, label, description, owner, area, kind="PROPERTY"))
+        return {'FINISHED'}
+
+
+_addon_keymaps = []
+
+
+def _register_keymap():
+    wm = getattr(bpy.context, "window_manager", None) if hasattr(bpy, "context") else None
+    keyconfig = getattr(getattr(wm, "keyconfigs", None), "addon", None)
+    if keyconfig is None:  # background mode has no add-on key configuration
+        return
+    keymap = keyconfig.keymaps.new(name="User Interface", space_type='EMPTY')
+    item = keymap.keymap_items.new(BLGUIDE_OT_explain_hovered.bl_idname, HOTKEY_TYPE, 'PRESS', ctrl=True)
+    _addon_keymaps.append((keymap, item))
+
+
+def _unregister_keymap():
+    while _addon_keymaps:
+        keymap, item = _addon_keymaps.pop()
+        try:
+            keymap.keymap_items.remove(item)
+        except (ReferenceError, RuntimeError, ValueError):
+            pass
+
+
 def _register_button_context_menu():
     global _button_context_menu
     menu = getattr(bpy.types, "UI_MT_button_context_menu", None)
@@ -464,10 +604,15 @@ def _unregister_button_context_menu():
         _button_context_menu = None
 
 
+def _strip_note_prefix(notes):
+    # Avoid "注意：注意……" when a note itself begins with 注意.
+    return notes[2:].lstrip("：:") if notes.startswith("注意") and not notes.startswith("注意事项") else notes
+
+
 def _make_help_operator(item):
     slug, category, label, icon, summary, steps, notes = item
     class_name = "BLGUIDE_OT_" + re.sub(r"[^a-zA-Z0-9_]", "_", slug)
-    tooltip = f"{summary}\n用法：{steps}\n注意：{notes}"
+    tooltip = f"{summary}\n用法：{steps}\n注意：{_strip_note_prefix(notes)}"
     def execute(self, context):
         _show_detail(context, item)
         return {'FINISHED'}
@@ -495,6 +640,10 @@ class BLGUIDE_PT_learning_panel(bpy.types.Panel):
         layout = self.layout
         wm = context.window_manager
         layout.label(text="悬停查看简要提示，点击展开步骤。", icon='QUESTION')
+        # Two short lines: the sidebar is narrow and Blender truncates labels.
+        hint = layout.column(align=True)
+        hint.label(text=f"原生属性：指着它按 {HOTKEY_LABEL}", icon='INFO')
+        hint.label(text="按钮命令：右键 → 说明此控件", icon='BLANK1')
         # Keep the property call compatible with Blender 3.6, whose UILayout
         # does not accept the newer ``placeholder`` keyword.
         layout.prop(wm, "blguide_search", text="", icon='VIEWZOOM')
@@ -507,7 +656,8 @@ class BLGUIDE_PT_learning_panel(bpy.types.Panel):
             slug, category, label, icon, summary, steps, notes = item
             if category_filter != "ALL" and CATEGORY_IDS.get(category_filter) != category:
                 continue
-            searchable = " ".join((slug, category, label, summary, steps, notes)).casefold()
+            searchable = " ".join((slug, category, label, summary, steps, notes,
+                                   ENGLISH_TERMS.get(slug, ""))).casefold()
             if query and query not in searchable:
                 continue
             groups.setdefault(category, []).append(item)
@@ -518,15 +668,29 @@ class BLGUIDE_PT_learning_panel(bpy.types.Panel):
             layout.label(text="没有匹配项，试试其他关键词。", icon='INFO')
             return
 
+        # With no search or category filter, the 72 entries start folded by
+        # category so the sidebar is not one long list.
+        filtered = bool(query) or category_filter != "ALL"
+        expanded = getattr(wm, "blguide_expanded", None)
         for category, items in groups.items():
             box = layout.box()
-            box.label(text=category, icon=items[0][3])
+            index = CATEGORIES.index(category)
+            if filtered or expanded is None:
+                box.label(text=category, icon=items[0][3])
+                is_open = True
+            else:
+                is_open = bool(expanded[index])
+                box.prop(wm, "blguide_expanded", index=index, text=f"{category}（{len(items)}）",
+                         icon='TRIA_DOWN' if is_open else 'TRIA_RIGHT', emboss=False)
+            if not is_open:
+                continue
             col = box.column(align=True)
             for item in items:
-                op = col.operator("blguide.help_" + item[0], text=item[2], icon=item[3])
+                col.operator("blguide.help_" + item[0], text=item[2], icon=item[3])
 
 
-_CLASSES = (*_HELP_CLASSES, BLGUIDE_OT_explain_context_button, BLGUIDE_PT_learning_panel)
+_CLASSES = (*_HELP_CLASSES, BLGUIDE_OT_explain_context_button, BLGUIDE_OT_explain_hovered,
+            BLGUIDE_PT_learning_panel)
 _registered_classes = []
 _registered_properties = []
 _button_context_menu = None
@@ -551,7 +715,11 @@ def register():
         bpy.types.WindowManager.blguide_category = EnumProperty(
             name="分类", description="只显示所选类别", items=CATEGORY_ITEMS, default="ALL", options={'SKIP_SAVE'})
         _registered_properties.append("blguide_category")
+        bpy.types.WindowManager.blguide_expanded = BoolVectorProperty(
+            name="展开分类", size=len(CATEGORIES), default=(False,) * len(CATEGORIES), options={'SKIP_SAVE'})
+        _registered_properties.append("blguide_expanded")
         _register_button_context_menu()
+        _register_keymap()
     except Exception as registration_error:
         # Blender may fail partway through registering a class or RNA property.
         # Remove only resources successfully installed by this module.
@@ -567,6 +735,10 @@ def unregister():
     global _is_registered
     _is_registered = False
     errors = []
+    try:
+        _unregister_keymap()
+    except Exception as error:
+        errors.append(("keymap", error))
     try:
         _unregister_button_context_menu()
     except Exception as error:
