@@ -63,4 +63,4 @@
 - 最终包校验：`python scripts/verify_release.py . <最终ZIP路径> <报告输出目录>/release-check.json`。检查最终包并在新目录执行包内模拟回归；报告与测试日志随 Release 发布。
 - 模拟测试不验证真实 Blender 的图标、RNA、布局、安装和鼠标交互。发布前应在目标 Blender 版本中检查安装、启用、面板、搜索分类、说明弹窗及禁用/重新启用。
 
-版本变更见 [CHANGELOG.md](CHANGELOG.md)。项目代码采用 [MIT License](LICENSE)。Blender 是 Blender Foundation 的商标，本项目与 Blender Foundation 无关。
+版本变更见 [CHANGELOG.md](CHANGELOG.md)。项目代码采用 [GNU AGPL-3.0 License](LICENSE)。Blender 是 Blender Foundation 的商标，本项目与 Blender Foundation 无关。
