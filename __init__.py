@@ -3,13 +3,14 @@
 bl_info = {
     "name": "Blender Learning Guide（中文学习指南）",
     "author": "Blender Learning Guide contributors",
-    "version": (0, 1, 4),
+    "version": (0, 1, 5),
     "blender": (3, 6, 0),
     "location": "3D 视图 → 侧栏 N → 学习指南",
     "description": "通过悬停提示、Ctrl+F1 和分步弹窗学习 Blender 常用功能",
     "category": "3D View",
 }
 
+import ast
 import bpy
 import json
 import re
@@ -29,6 +30,11 @@ ITEMS = [
     ("duplicate", "基础操作", "复制物体", "DUPLICATE", "创建所选物体的副本并进入移动状态。", "选择物体后按 Shift+D 移动副本；右键或 Esc 可取消位移并留在原位。", "Alt+D 创建共享网格数据的关联副本。"),
     ("undo_redo", "基础操作", "撤销与重做", "LOOP_BACK", "返回上一步操作，或重新执行已撤销的操作。", "按 Ctrl+Z 撤销；按 Ctrl+Shift+Z 重做。", "保存文件后仍可撤销有限步操作；关键节点建议另存版本。"),
     ("search_menu", "基础操作", "搜索 Blender 命令", "VIEWZOOM", "按名称快速查找当前上下文可用的操作。", "将鼠标放在目标编辑器中，按 F3 输入命令关键词并选择结果。", "搜索会依据当前编辑器和模式筛选可用操作。"),
+    ("add_mesh", "基础操作", "添加网格物体", "MESH_CUBE", "在 3D 游标位置新建立方体、球体、圆柱等基础网格。", "物体模式按 Shift+A，选择网格和具体形状；随后在左下角操作面板调整尺寸和分段。", "新物体出现在 3D 游标处；操作面板在做下一步操作后就无法再调。"),
+    ("delete", "基础操作", "删除", "X", "删除所选物体，或删除编辑模式中所选的顶点、边、面。", "物体模式按 X 或 Delete 删除物体；编辑模式按 X 后选择删除顶点、边、面或只删面。", "删除顶点会连带删除相邻的边和面；只想合并表面时改用溶解。"),
+    ("cursor_snap", "基础操作", "3D 游标与吸附菜单", "PIVOT_CURSOR", "3D 游标决定新物体的位置，也可作为旋转缩放的中心。", "Shift+右键放置游标；按 Shift+S 打开吸附菜单，可把游标移到所选、把所选移到游标，或游标归位。", "Shift+C 会把游标归到世界中心并框显全部内容。"),
+    ("snapping", "基础操作", "吸附", "SNAP_ON", "移动、旋转、缩放时让对象对齐到网格增量、顶点、边或面。", "点 3D 视图顶部的磁铁图标开启，旁边下拉菜单选择吸附目标；变换时按住 Ctrl 临时切换吸附。", "吸附到面时常配合“对齐旋转到目标”；不需要时记得关掉磁铁，避免移动跳格。"),
+    ("proportional_edit", "基础操作", "衰减编辑", "PROP_ON", "移动一个点时，周围的点按距离跟着平滑变化，适合调大形。", "按 O 开启或点顶部的衰减图标；变换过程中滚动滚轮调整影响范围，旁边菜单选衰减曲线。", "影响范围可能大到看不见的部分；“仅相连项”可避免影响分离的部件。"),
     # 网格编辑
     ("edit_mode", "网格编辑", "编辑模式", "EDITMODE_HLT", "直接编辑物体网格的顶点、边和面。", "选中网格物体后按 Tab 切换；使用 1、2、3 切换顶点、边、面选择。", "这些数字键在主键盘上切换选择模式；小键盘数字用于视图。"),
     ("extrude", "网格编辑", "挤出区域", "FACESEL", "拉出新的顶点、边或面，同时保留与原网格的连接。", "选择元素后按 E 挤出；移动鼠标或输入距离，点击确认。", "面挤出可沿法线拉伸；右键取消位移时新几何仍留在原位置。"),
@@ -43,6 +49,12 @@ ITEMS = [
     ("recalculate_normals", "网格编辑", "重新计算法线", "NORMALS_FACE", "统一选中表面的朝向，修复部分面朝内导致的显示或布尔问题。", "编辑模式全选网格，按 Shift+N 重新计算外侧法线。", "开放网格或自相交网格可能让“外侧”判断不符合预期。"),
     ("separate", "网格编辑", "分离网格", "UNLINKED", "把所选网格元素拆成新的物体。", "编辑模式选中顶点、边或面，按 P 并选择分离方式。", "按材质或松散部分分离也可从该菜单执行。"),
     ("loop_select", "网格编辑", "循环选择", "EDGESEL", "沿边或面环快速选择一整圈拓扑。", "编辑模式按住 Alt 并左键单击边；Shift+Alt 可添加到当前选择。", "拓扑转折和三角面会影响循环选择的路线。"),
+    ("knife", "网格编辑", "切割工具", "MESH_DATA", "在面上自由画线切出新的边和顶点。", "编辑模式按 K，依次点击切割点，按 Enter 或空格确认；按 C 约束角度，按 Z 切穿背面。", "切割线容易产生三角面和 N 边形，切完检查拓扑。"),
+    ("spin", "网格编辑", "旋绕", "MOD_SCREW", "把所选轮廓绕 3D 游标旋转复制，生成碗、瓶子等回转体。", "编辑模式选中轮廓，使用旋绕工具或网格菜单中的旋绕；在操作面板调整角度、步数和轴。", "旋转中心和轴向取决于 3D 游标和视图方向；首尾重合时需要按距离合并。"),
+    ("rip", "网格编辑", "断离", "MOD_EDGESPLIT", "把所选顶点或边从相邻的面上撕开，形成开口。", "编辑模式选中顶点或边，按 V 后移动鼠标；Alt+V 断离并填充。", "断离后会出现重叠顶点，看起来没变化，移动后才可见。"),
+    ("edge_slide", "网格编辑", "边滑移", "EDGESEL", "让所选边或顶点沿相邻边滑动，不改变外轮廓。", "编辑模式选中边后连按两次 G，移动鼠标滑动；按 E 切换均匀滑移。", "只能沿已有的边滑动；遇到三角面或极点时方向可能不符合预期。"),
+    ("shrink_fatten", "网格编辑", "法向缩放", "MOD_SOLIDIFY", "让所选面沿各自法线方向整体鼓起或收缩。", "编辑模式选中面后按 Alt+S，拖动鼠标或输入距离。", "法线方向错误时结果会反向；先重新计算法线。"),
+    ("tris_quads", "网格编辑", "三角面与四边面互转", "MOD_TRIANGULATE", "把所选三角面合并成四边面，或把面拆成三角面。", "编辑模式选中面，Alt+J 三角面转四边面，Ctrl+T 四边面转三角面。", "转换结果取决于面角度阈值，复杂区域需要手动整理。"),
     # 雕刻
     ("sculpt_mode", "雕刻", "雕刻模式", "SCULPTMODE_HLT", "使用笔刷在模型表面塑形，无需逐个编辑顶点。", "选中雕刻网格，在模式菜单切换到雕刻模式；选择笔刷并拖动。", "增加网格密度可提升细节表现，但也会增加内存和计算开销。"),
     ("sculpt_draw", "雕刻", "绘制笔刷", "BRUSH_DATA", "沿笔触增加或减少表面体积，适合塑造基础形体。", "选择绘制类笔刷并拖动；按住 Ctrl 通常反转笔刷效果。", "先用较低强度塑造大形，再逐步增加细节。"),
@@ -65,6 +77,11 @@ ITEMS = [
     ("modifier_decimate", "修改器", "精简", "MOD_DECIM", "减少网格面数以降低复杂度或准备导出。", "添加精简修改器，在塌陷模式调整比例，并观察结果面数和轮廓变化。", "精简比例过低会破坏轮廓、UV 接缝和细节。"),
     ("modifier_armature", "修改器", "骨架变形", "MOD_ARMATURE", "利用骨架姿势驱动物体网格变形。", "添加骨架修改器并指定骨架对象；检查顶点组与骨骼名称对应关系。", "绑定通常还需要自动权重或手动权重绘制。"),
     ("modifier_order", "修改器", "修改器顺序", "SORT_ASC", "按堆栈顺序依次计算修改器，前后顺序会改变模型结果。", "在修改器面板拖动条目，或使用上移和下移按钮。", "例如镜像、细分、倒角的排列方式会明显改变拓扑和边缘。"),
+    ("modifier_array", "修改器", "阵列", "MOD_ARRAY", "按固定间隔重复复制物体，制作链条、栏杆、台阶等。", "添加阵列修改器，设置数量，并用相对偏移、固定偏移或偏移物体控制间距。", "开启合并可焊接相邻副本的接缝；配合曲线修改器可沿路径排列。"),
+    ("modifier_shrinkwrap", "修改器", "缩裹", "MOD_SHRINKWRAP", "把网格吸附贴合到另一个物体表面。", "添加缩裹修改器，指定目标物体，选择最近表面点或投射等方式。", "贴合后可能穿插或起伏不均；可用偏移和顶点组限制影响区域。"),
+    ("modifier_weld", "修改器", "焊接", "AUTOMERGE_OFF", "以非破坏方式合并距离很近的顶点。", "添加焊接修改器，调节距离阈值，观察顶点数变化。", "阈值过大会合并不该合并的细节；需要永久合并时再应用修改器。"),
+    ("modifier_lattice", "修改器", "晶格", "MOD_LATTICE", "用简单的晶格控制框整体变形高面数模型。", "添加晶格物体并包住模型，给模型添加晶格修改器并指定该晶格，再编辑晶格的点。", "晶格分辨率越高控制越细，但越难整体调形。"),
+    ("modifier_apply", "修改器", "应用修改器", "CHECKMARK", "把修改器的结果写入网格数据，并移除该修改器。", "在修改器标题栏的下拉菜单选择应用，或鼠标指着修改器按 Ctrl+A。", "应用后无法再调参数；修改器排在上面的先应用，顺序会影响结果。"),
     # 物体与数据
     ("object_join", "物体与数据", "合并物体", "AUTOMERGE_ON", "将多个同类型物体合并到活动物体中。", "物体模式先选要合并的对象，最后选活动目标，按 Ctrl+J。", "这只合并物体数据；需要焊接重合顶点时还要在编辑模式按距离合并。"),
     ("object_parent", "物体与数据", "设置父级", "OUTLINER_OB_GROUP_INSTANCE", "建立父子层级，让子物体跟随父物体变换。", "先选子物体，最后选父物体，按 Ctrl+P 并选择父级类型。", "清除父级可用 Alt+P；父级类型影响变换和骨骼变形方式。"),
@@ -81,6 +98,9 @@ ITEMS = [
     ("xray", "视图与选择", "透视选择", "XRAY", "允许隔着表面选择后方的网格元素。", "在 3D 视图切换 X 光，或按 Alt+Z；再框选所需元素。", "关闭后只选择可见表面；实心和线框显示也会影响选择体验。"),
     ("wireframe", "视图与选择", "线框显示", "SHADING_WIRE", "以网格线框显示物体，便于观察拓扑和内部结构。", "在视图着色菜单选择线框，或用 Z 打开着色饼菜单。", "线框显示方式不改变物体几何。"),
     ("selection_modes", "视图与选择", "顶点 / 边 / 面选择", "EDITMODE_HLT", "切换编辑模式中选择网格顶点、边或面的方式。", "编辑模式按主键盘 1、2、3 切换；Shift 可组合多种选择方式。", "数字键行为可在首选项的键位映射中修改。"),
+    ("view_navigate", "视图与选择", "视图旋转、平移、缩放", "VIEW3D", "改变观察角度，不会移动任何物体。", "按住鼠标中键拖动旋转视图，Shift+中键平移，滚轮缩放；小键盘 1、3、7 切到前、右、顶视图。", "没有中键的鼠标可在偏好设置 > 输入里开启“模拟三键鼠标”。"),
+    ("box_select", "视图与选择", "框选与刷选", "SELECT_SET", "拖出矩形或用圆形笔刷一次选中多个物体或元素。", "按 B 拖出矩形框选；按 C 用圆形刷选，滚轮调大小，右键或 Esc 结束。", "未开启透视时只能选中可见的元素；Shift 加选，Ctrl 减选。"),
+    ("select_linked", "视图与选择", "选择相连项", "LINKED", "选中与当前元素连在一起的整块网格。", "编辑模式鼠标指着某块网格按 L，或先选一部分再按 Ctrl+L。", "接缝、锐边等分界设置会影响选择范围，可在操作面板里调整。"),
     # 材质与渲染
     ("material_slot", "材质与渲染", "材质槽", "MATERIAL", "管理物体所引用的材质，并指定面使用哪个材质。", "在材质属性新建或选择材质；编辑模式可为所选面分配材质槽。", "材质槽是物体与材质数据的引用关系。"),
     ("material_preview", "材质与渲染", "材质预览", "MATERIAL_DATA", "在视图中预览材质、纹理与基本灯光效果。", "点击视图右上角材质预览着色球，等待着色器编译。", "复杂场景预览较慢；切换到实体模式可提升视图速度。"),
@@ -90,6 +110,8 @@ ITEMS = [
     ("world_shader", "材质与渲染", "世界背景", "WORLD", "设置场景环境颜色、环境纹理和照明来源。", "打开世界属性，修改颜色或连接环境纹理节点。", "世界背景也会影响金属、玻璃等材质的反射外观。"),
     ("color_management", "材质与渲染", "色彩管理", "COLOR", "控制渲染图像的显示变换、曝光和对比度。", "在属性编辑器的渲染属性 → 色彩管理中调整视图变换和曝光。", "色彩管理影响显示结果，不会直接改动物体材质或灯光能量。"),
     ("uv_unwrap", "材质与渲染", "UV 展开", "GROUP_UVS", "将三维表面映射为二维坐标，以便绘制或使用贴图。", "编辑模式标记接缝，选择面后按 U 并选择展开方式。", "检查 UV 拉伸、重叠与纹理空间利用率。"),
+    ("mark_seam", "材质与渲染", "标记缝合边", "UV_DATA", "告诉 UV 展开从哪些边剪开，像裁衣服的剪口。", "编辑模式选中边，右键或 U 菜单选择标记缝合边；清除时选择清除缝合边。", "缝合边放在不显眼的位置；缝太少会拉伸，太多会让贴图碎块过多。"),
+    ("uv_smart_project", "材质与渲染", "智能 UV 投射", "UV", "按面角度自动分块展开 UV，不需要手动标缝合边。", "编辑模式全选面，按 U 选择智能 UV 投射，调整角度限制和岛间距。", "适合硬表面和快速烘焙；分块多、接缝位置不可控，角色贴图更适合手动标缝。"),
     # 动画与绑定
     ("keyframe", "动画与绑定", "插入关键帧", "KEY_HLT", "记录当前帧的物体或属性状态，以便后续插值动画。", "移动时间线播放头，在需要动画的属性上按 I 或悬停属性后按 I。", "确认要记录的位置、旋转、缩放或属性已启用关键帧。"),
     ("play_animation", "动画与绑定", "播放 / 暂停", "PLAY", "从当前帧开始预览时间线上已有动画。", "在时间线或 3D 视图按空格键播放，再按空格暂停。", "播放速度受场景复杂度和视口性能影响。"),
@@ -152,6 +174,15 @@ ENGLISH_TERMS = {
     "uv_unwrap": "uv unwrap seams", "keyframe": "insert keyframe", "play_animation": "play animation playback",
     "timeline": "timeline frame", "armature_pose": "pose mode armature", "parent_armature": "armature deform automatic weights",
     "shape_key": "shape keys", "graph_editor": "graph editor f-curve curves",
+    "add_mesh": "add mesh cube uv sphere cylinder plane primitive shift+a", "delete": "delete vertices edges faces only faces",
+    "cursor_snap": "3d cursor snap cursor to selected selection to cursor shift+s", "snapping": "snap snapping increment vertex face magnet",
+    "proportional_edit": "proportional editing falloff connected only", "knife": "knife tool cut",
+    "spin": "spin lathe screw", "rip": "rip vertices fill", "edge_slide": "edge slide vertex slide",
+    "shrink_fatten": "shrink fatten alt+s", "tris_quads": "triangulate faces tris to quads triangles",
+    "modifier_array": "array modifier", "modifier_shrinkwrap": "shrinkwrap modifier", "modifier_weld": "weld modifier merge",
+    "modifier_lattice": "lattice modifier", "modifier_apply": "apply modifier",
+    "view_navigate": "orbit pan zoom navigate emulate 3 button mouse numpad", "box_select": "box select circle select",
+    "select_linked": "select linked pick", "mark_seam": "mark seam clear seam uv", "uv_smart_project": "smart uv project",
 }
 
 # Raw editor identifiers are shown in the fallback text; translate the common ones.
@@ -268,6 +299,31 @@ _OPERATOR_SLUGS = {
     "sculpt.dynamic_topology_toggle": "sculpt_dyntopo",
     "object.voxel_remesh": "sculpt_voxel_remesh",
     "render.render": "render_image",
+    # 0.1.5: commands of existing guides that had no native match yet.
+    "wm.search_menu": "search_menu", "ed.undo": "undo_redo", "ed.redo": "undo_redo",
+    "object.editmode_toggle": "edit_mode",
+    # Mask Extract moved from mesh.* (3.6-4.x) to sculpt.* in Blender 5.0.
+    "mesh.paint_mask_extract": "sculpt_mask_extract", "sculpt.paint_mask_extract": "sculpt_mask_extract",
+    "object.hide_view_clear": "object_hide", "object.move_to_collection": "collection",
+    "object.material_slot_add": "material_slot", "object.material_slot_assign": "material_slot",
+    "uv.unwrap": "uv_unwrap", "anim.keyframe_insert": "keyframe", "anim.keyframe_insert_menu": "keyframe",
+    "screen.animation_play": "play_animation", "object.shape_key_add": "shape_key",
+    # 0.1.5 guides.
+    "mesh.primitive_cube_add": "add_mesh", "mesh.primitive_uv_sphere_add": "add_mesh",
+    "mesh.primitive_ico_sphere_add": "add_mesh", "mesh.primitive_cylinder_add": "add_mesh",
+    "mesh.primitive_plane_add": "add_mesh", "mesh.primitive_cone_add": "add_mesh",
+    "mesh.primitive_torus_add": "add_mesh", "mesh.primitive_monkey_add": "add_mesh",
+    "object.delete": "delete", "mesh.delete": "delete",
+    "view3d.snap_cursor_to_selected": "cursor_snap", "view3d.snap_cursor_to_center": "cursor_snap",
+    "view3d.snap_selected_to_cursor": "cursor_snap", "view3d.snap_cursor_to_grid": "cursor_snap",
+    "mesh.knife_tool": "knife", "mesh.spin": "spin", "mesh.rip_move": "rip", "mesh.rip_edge_move": "rip",
+    "transform.edge_slide": "edge_slide", "transform.vert_slide": "edge_slide",
+    "transform.shrink_fatten": "shrink_fatten",
+    "mesh.tris_convert_to_quads": "tris_quads", "mesh.quads_convert_to_tris": "tris_quads",
+    "object.modifier_apply": "modifier_apply",
+    "view3d.select_box": "box_select", "view3d.select_circle": "box_select",
+    "mesh.select_linked": "select_linked", "mesh.select_linked_pick": "select_linked",
+    "mesh.mark_seam": "mark_seam", "uv.smart_project": "uv_smart_project",
 }
 
 _MODIFIER_SLUGS = {
@@ -275,6 +331,8 @@ _MODIFIER_SLUGS = {
     "SOLIDIFY": "modifier_solidify", "BEVEL": "modifier_bevel",
     "BOOLEAN": "modifier_boolean", "REMESH": "modifier_remesh",
     "DECIMATE": "modifier_decimate", "ARMATURE": "modifier_armature",
+    "ARRAY": "modifier_array", "SHRINKWRAP": "modifier_shrinkwrap",
+    "WELD": "modifier_weld", "LATTICE": "modifier_lattice",
 }
 # These parameters change the meaning of otherwise identical operator IDs.
 # Only these parameter values have a matching tutorial; keep other variants on
@@ -290,10 +348,14 @@ _OPERATOR_GUIDE_PARAMETERS = {
     # Blender 4.x exposes ring on loop_select; 5.x moved ring selection elsewhere.
     "mesh.loop_select": {"ring": False},
     "object.origin_set": {"type": "ORIGIN_GEOMETRY"},
+    # Clear Seam / deselect-linked are the opposite actions.
+    "mesh.mark_seam": {"clear": False},
+    "mesh.select_linked_pick": {"deselect": False},
 }
 # Operators/parameters that exist only in some supported Blender series.
 # Each group must have at least one member in any supported version.
-_VERSIONED_OPERATOR_GROUPS = (("mesh.loop_multi_select", "mesh.select_edge_loop_multi"),)
+_VERSIONED_OPERATOR_GROUPS = (("mesh.loop_multi_select", "mesh.select_edge_loop_multi"),
+                              ("mesh.paint_mask_extract", "sculpt.paint_mask_extract"))
 _OPTIONAL_OPERATOR_PARAMETERS = {("mesh.loop_select", "ring")}
 _TRANSFORM_OPERATORS = {"transform.translate", "transform.rotate", "transform.resize"}
 _ITEMS_BY_SLUG = {item[0]: item for item in ITEMS}
@@ -358,6 +420,26 @@ _PROPERTY_GUIDANCE = {
         "色彩管理曝光", "在显示变换前以档数调节场景图像的曝光。",
         "在色彩管理中调整曝光，观察高光和暗部。",
         "此项不是相机快门设置，也不会改变灯光能量。"),
+    ("ToolSettings", "use_snap"): (
+        "吸附开关", "开启后，移动、旋转、缩放会对齐到所选的吸附目标。",
+        "点磁铁图标开关，在旁边的下拉菜单选择吸附到增量、顶点、边或面。",
+        "变换时按住 Ctrl 可临时反转吸附开关。"),
+    ("ToolSettings", "use_proportional_edit"): (
+        "衰减编辑（编辑模式）", "编辑网格时让周围的点按距离跟着平滑变化。",
+        "按 O 开关；变换时滚动滚轮调整影响范围。",
+        "影响范围可能超出视野；“仅相连项”可避免影响分离的部件。"),
+    ("ToolSettings", "use_proportional_edit_objects"): (
+        "衰减编辑（物体模式）", "移动一个物体时，附近的物体按距离跟着变化。",
+        "物体模式按 O 开关；变换时滚动滚轮调整影响范围。",
+        "适合布置碎石、草丛等大量散布的物体。"),
+    ("ArrayModifier", "count"): (
+        "阵列数量", "阵列修改器生成的副本总数（包含原物体）。",
+        "调整数量，再用相对偏移或固定偏移控制间距。",
+        "数量很大时面数成倍增长，视图可能变慢。"),
+    ("MirrorModifier", "use_clip"): (
+        "镜像范围限制", "阻止中线上的顶点被移动到镜像平面另一侧。",
+        "建模对称物体时开启，中线顶点会贴在镜像平面上。",
+        "需要把中线顶点移开时临时关掉。"),
 }
 
 
@@ -542,24 +624,104 @@ def _hovered_property(context):
         return None
 
 
+def _parse_python_command(text):
+    """('mesh.bevel', {'affect': 'EDGES'}) from "bpy.ops.mesh.bevel(affect='EDGES')".
+
+    Arguments that are not plain literals make the parameters None, so the
+    caller falls back to native help instead of guessing the variant.
+    """
+    text = (text or "").strip()
+    match = re.fullmatch(r"bpy\.ops\.([a-z][a-z0-9_]*)\.([a-z][a-z0-9_]*)\((.*)\)", text, re.S)
+    if not match:
+        return None
+    operator_id = f"{match.group(1)}.{match.group(2)}"
+    try:
+        call = ast.parse(text, mode="eval").body
+        parameters = {keyword.arg: ast.literal_eval(keyword.value)
+                      for keyword in call.keywords if keyword.arg}
+    except (SyntaxError, ValueError, TypeError, MemoryError, RecursionError):
+        parameters = None
+    return operator_id, parameters
+
+
+def _hovered_command(context):
+    """Identify the operator button under the mouse without running it.
+
+    Blender exposes no Python context for the hovered operator button outside
+    its context menu, but its own "Copy Python Command" reads exactly that
+    button. Use it, then restore the clipboard text immediately.
+    """
+    copy = getattr(getattr(getattr(bpy, "ops", None), "ui", None), "copy_python_command_button", None)
+    wm = getattr(context, "window_manager", None)
+    if copy is None or wm is None:
+        return None
+    try:
+        if not copy.poll():
+            return None
+        previous = wm.clipboard
+    except (AttributeError, RuntimeError, TypeError):
+        return None
+    try:
+        wm.clipboard = ""
+        copy()
+        command = wm.clipboard
+    except (AttributeError, RuntimeError, TypeError):
+        command = ""
+    finally:
+        try:
+            wm.clipboard = previous
+        except (AttributeError, RuntimeError, TypeError):
+            pass
+    parsed = _parse_python_command(command)
+    if parsed is None:
+        return None
+    operator_id, parameters = parsed
+    label, description, defaults = "", "", {}
+    try:
+        group, name = operator_id.split(".")
+        rna = getattr(getattr(bpy.ops, group), name).get_rna_type()
+        label, description = rna.name, rna.description
+        for key in _OPERATOR_GUIDE_PARAMETERS.get(operator_id, {}):
+            if key in rna.properties.keys():
+                defaults[key] = rna.properties[key].default
+    except (AttributeError, KeyError, RuntimeError, TypeError, ValueError):
+        pass
+    operator_type = ""
+    if parameters is None:
+        encoded = "null"
+    else:
+        operator_type = parameters.get("type", "") if operator_id == "object.modifier_add" else ""
+        # The copied command lists only arguments that differ from defaults.
+        values = {key: parameters.get(key, default) for key, default in defaults.items()}
+        encoded = json.dumps(values, sort_keys=True) if defaults else ""
+    return operator_id, label, description, operator_type, encoded
+
+
 class BLGUIDE_OT_explain_hovered(bpy.types.Operator):
     bl_idname = "blguide.explain_hovered"
-    bl_label = "说明鼠标下的属性"
-    bl_description = "显示鼠标所指 Blender 原生属性的中文说明"
+    bl_label = "说明鼠标下的控件"
+    bl_description = "显示鼠标所指 Blender 原生属性或命令按钮的中文说明"
     bl_options = {'INTERNAL'}
 
     def execute(self, context):
         found = _hovered_property(context)
         area = getattr(getattr(context, "area", None), "type", "")
-        if found is None:
-            _show_detail(context, ("context_hint", "学习指南", "这里没有可识别的属性", "QUESTION",
-                f"{HOTKEY_LABEL} 只认得属性（数值框、勾选框、下拉框等）。",
-                "按钮和菜单命令：在它上面右键，选择「说明此控件」。也可以在侧栏学习指南里搜索。",
-                "插件不会执行任何操作，只显示说明。"))
-            return {'CANCELLED'}
-        owner, key, label, description = found
-        _show_detail(context, _resolve_context_help(key, label, description, owner, area, kind="PROPERTY"))
-        return {'FINISHED'}
+        if found is not None:
+            owner, key, label, description = found
+            _show_detail(context, _resolve_context_help(key, label, description, owner, area, kind="PROPERTY"))
+            return {'FINISHED'}
+        command = _hovered_command(context)
+        if command is not None:
+            operator_id, label, description, operator_type, parameters = command
+            mode = getattr(context, "mode", "UNKNOWN")
+            _show_detail(context, _resolve_context_help(
+                operator_id, label, description, "", area, operator_type, "OPERATOR", parameters, mode))
+            return {'FINISHED'}
+        _show_detail(context, ("context_hint", "学习指南", "这里没有可识别的控件", "QUESTION",
+            f"{HOTKEY_LABEL} 认得属性（数值框、勾选框、下拉框）和命令按钮。",
+            "鼠标要停在按钮或属性上再按。菜单里的命令：在它上面右键，选择「说明此控件」。也可以在侧栏学习指南里搜索。",
+            "插件不会执行任何操作，只显示说明。"))
+        return {'CANCELLED'}
 
 
 _addon_keymaps = []
@@ -642,8 +804,8 @@ class BLGUIDE_PT_learning_panel(bpy.types.Panel):
         layout.label(text="悬停查看简要提示，点击展开步骤。", icon='QUESTION')
         # Two short lines: the sidebar is narrow and Blender truncates labels.
         hint = layout.column(align=True)
-        hint.label(text=f"原生属性：指着它按 {HOTKEY_LABEL}", icon='INFO')
-        hint.label(text="按钮命令：右键 → 说明此控件", icon='BLANK1')
+        hint.label(text=f"属性和按钮：指着它按 {HOTKEY_LABEL}", icon='INFO')
+        hint.label(text="菜单里的命令：右键 → 说明此控件", icon='BLANK1')
         # Keep the property call compatible with Blender 3.6, whose UILayout
         # does not accept the newer ``placeholder`` keyword.
         layout.prop(wm, "blguide_search", text="", icon='VIEWZOOM')

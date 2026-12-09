@@ -109,7 +109,7 @@ for cycle in range(2):
         assert pathlib.Path(module.__file__).resolve() == installed_entry, module.__file__
         assert module.bl_info["version"] == expected_version, module.bl_info
         assert module._is_registered
-        assert len(module.ITEMS) == 72
+        assert len(module.ITEMS) == 93
         assert bpy.context.window_manager.blguide_category == "ALL"
         assert all(cls.is_registered for cls in module._CLASSES)
     finally:

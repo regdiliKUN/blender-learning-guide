@@ -104,7 +104,7 @@ def main():
             assert mock_result["discovered"] == mock_result["tests"] == declared_tests
             assert mock_result["failures"] == mock_result["errors"] == mock_result["skipped"] == 0
     record = {
-        "date": "2026-12-08 Asia/Tokyo", "archive": archive.name,
+        "date": "2026-12-09 Asia/Tokyo", "archive": archive.name,
         "version": list(version), "sha256": digest,
         "archive_check": "PASS", "zip_crc": "PASS", "source_bytes_match": "PASS",
         "exact_allowlist_entries": len(names), "expected_entries": sorted(names),
@@ -114,15 +114,15 @@ def main():
         "mock_from_freshly_extracted_final_zip": {
             "status": "PASS", **mock_result, "exit_code": result.returncode},
         "full_static_audit": {
-            "status": "COMPLETE", "tutorials": 72, "categories": 8,
-            "modifier_types": 8, "property_owner_pairs": 14,
+            "status": "COMPLETE", "tutorials": 93, "categories": 8,
+            "modifier_types": 12, "property_owner_pairs": 19,
             "scope": "source/data audit; not live RNA or UI evidence",
             "evidence": "debug-evidence/"},
-        # Recorded by hand from the 0.1.4 VM session; see VALIDATION.md.
+        # Recorded by hand from the 0.1.5 VM session; see VALIDATION.md.
         "real_blender_rna_5_2_2": "PASS (tests/test_blender.py, isolated factory startup)",
         "real_blender_zip_install_5_2_2": "PASS (tests/test_install_blender.py, two enable/disable cycles)",
-        "interactive_ui_5_2_2": "PASS (panel, folding, hover, search, Ctrl+F1, right-click; Mesa llvmpipe in a VM)",
-        "real_blender_3_6_to_4_x": "NOT RUN for 0.1.4",
+        "interactive_ui_5_2_2": "PASS (Ctrl+F1 on command buttons and properties, clipboard restored; Mesa llvmpipe in a VM)",
+        "real_blender_3_6_to_4_x": "NOT RUN for 0.1.5",
     }
     report.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(record, ensure_ascii=False, indent=2))

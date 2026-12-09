@@ -415,13 +415,104 @@ class AddonTest(unittest.TestCase):
         modifier = Struct("BevelModifier", {"width": prop})
         obj = Struct("Object", {"scale": types.SimpleNamespace(identifier="scale", name="Scale", description="")})
         for value, title in (((obj, "scale", 0), "物体缩放"), ((obj, 'modifiers["Bevel"].width', -1), "倒角修改器宽度"),
-                             (None, "这里没有可识别的属性")):
+                             (None, "这里没有可识别的控件")):
             with self.subTest(title=title):
                 wm = PopupWindowManager(self.addon)
                 context = types.SimpleNamespace(property=value, window_manager=wm,
                                                 area=types.SimpleNamespace(type="PROPERTIES"))
                 self.addon.BLGUIDE_OT_explain_hovered.execute(types.SimpleNamespace(), context)
                 self.assertEqual(wm.popups[0][0], title)
+
+    def install_fake_ops(self, command, poll=True, rna=None):
+        """Fake bpy.ops with Blender's Copy Python Command writing the clipboard."""
+        calls = []
+
+        class Copy:
+            @staticmethod
+            def poll():
+                return poll
+
+            def __call__(self):
+                calls.append(command)
+                self.wm.clipboard = command
+
+        copy = Copy()
+        rna = rna or {}
+
+        def operator(identifier):
+            name, description, props = rna.get(identifier, ("原始按钮", "原始说明", {}))
+            properties = {key: types.SimpleNamespace(default=value) for key, value in props.items()}
+            return types.SimpleNamespace(get_rna_type=lambda: types.SimpleNamespace(
+                name=name, description=description, properties=properties))
+
+        class Group:
+            def __init__(self, group):
+                self.group = group
+
+            def __getattr__(self, name):
+                return operator(self.group + "." + name)
+
+        class Ops:
+            ui = types.SimpleNamespace(copy_python_command_button=copy)
+
+            def __getattr__(self, group):
+                return Group(group)
+
+        self.bpy.ops = Ops()
+        return copy, calls
+
+    def hotkey_popup(self, command, mode="EDIT_MESH", area="VIEW_3D", **kwargs):
+        copy, calls = self.install_fake_ops(command, **kwargs)
+        wm = PopupWindowManager(self.addon)
+        wm.clipboard = "用户原来的剪贴板"
+        copy.wm = wm
+        context = types.SimpleNamespace(property=None, window_manager=wm, mode=mode,
+                                        area=types.SimpleNamespace(type=area))
+        result = self.addon.BLGUIDE_OT_explain_hovered.execute(types.SimpleNamespace(), context)
+        self.assertEqual(wm.clipboard, "用户原来的剪贴板")
+        return result, wm.popups[0][0], calls
+
+    def test_python_command_parser(self):
+        parse = self.addon._parse_python_command
+        self.assertEqual(parse("bpy.ops.mesh.bevel()"), ("mesh.bevel", {}))
+        self.assertEqual(parse("bpy.ops.mesh.select_all(action='INVERT')"),
+                         ("mesh.select_all", {"action": "INVERT"}))
+        self.assertEqual(parse("bpy.ops.object.modifier_add(type='ARRAY')"),
+                         ("object.modifier_add", {"type": "ARRAY"}))
+        self.assertEqual(parse("bpy.ops.mesh.spin(axis=(0, 0, 1))"), ("mesh.spin", {"axis": (0, 0, 1)}))
+        # Non-literal arguments keep native help instead of guessing a variant.
+        self.assertEqual(parse("bpy.ops.mesh.select_all(action=x)"), ("mesh.select_all", None))
+        for text in ("", "print(1)", "bpy.context.object", "bpy.ops.mesh.bevel", "import os"):
+            self.assertIsNone(parse(text), text)
+
+    def test_hotkey_identifies_command_buttons_and_restores_clipboard(self):
+        self.assertEqual(self.hotkey_popup("bpy.ops.mesh.bevel()")[1], "倒角")
+        self.assertEqual(self.hotkey_popup("bpy.ops.mesh.knife_tool()")[1], "切割工具")
+        self.assertEqual(self.hotkey_popup("bpy.ops.object.modifier_add(type='ARRAY')",
+                                           mode="OBJECT", area="PROPERTIES")[1], "阵列")
+        # Variants without a matching guide fall back to Blender's own text.
+        self.assertEqual(self.hotkey_popup("bpy.ops.mesh.select_all(action='INVERT')",
+                                           rna={"mesh.select_all": ("(De)select All", "", {"action": "TOGGLE"})})[1],
+                         "(De)select All")
+        self.assertEqual(self.hotkey_popup("bpy.ops.mesh.mark_seam(clear=True)",
+                                           rna={"mesh.mark_seam": ("Mark Seam", "", {"clear": False})})[1],
+                         "Mark Seam")
+        self.assertEqual(self.hotkey_popup("bpy.ops.mesh.mark_seam()",
+                                           rna={"mesh.mark_seam": ("Mark Seam", "", {"clear": False})})[1],
+                         "标记缝合边")
+        # Omitted arguments use the operator's real default, not the guide's.
+        self.assertEqual(self.hotkey_popup("bpy.ops.object.origin_set()", mode="OBJECT",
+                                           rna={"object.origin_set": ("Set Origin", "", {"type": "GEOMETRY_ORIGIN"})})[1],
+                         "Set Origin")
+        self.assertEqual(self.hotkey_popup("bpy.ops.object.origin_set(type='ORIGIN_GEOMETRY')", mode="OBJECT",
+                                           rna={"object.origin_set": ("Set Origin", "", {"type": "GEOMETRY_ORIGIN"})})[1],
+                         "设置物体原点")
+
+    def test_hotkey_without_button_shows_hint(self):
+        result, title, calls = self.hotkey_popup("bpy.ops.mesh.bevel()", poll=False)
+        self.assertEqual((result, title, calls), ({"CANCELLED"}, "这里没有可识别的控件", []))
+        result, title, _ = self.hotkey_popup("not a command")
+        self.assertEqual((result, title), ({"CANCELLED"}, "这里没有可识别的控件"))
 
     def test_every_help_operator_draws_its_popup(self):
         for item, cls in zip(self.addon.ITEMS, self.addon._HELP_CLASSES):

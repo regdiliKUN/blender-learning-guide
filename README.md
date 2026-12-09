@@ -1,8 +1,8 @@
 # Blender 学习指南（Blender Learning Guide）
 
-一个帮助中文用户学习 Blender 常用功能的插件。当前知识库包含 72 项，覆盖基础操作、网格编辑、雕刻、修改器、物体与数据、视图与选择、材质与渲染、动画与绑定。
+一个帮助中文用户学习 Blender 常用功能的插件。当前知识库包含 93 项，覆盖基础操作、网格编辑、雕刻、修改器、物体与数据、视图与选择、材质与渲染、动画与绑定。
 
-本项目借鉴 ZBrush 学习指南的中文功能说明思路，针对 Blender 的界面与 Python API 重新实现。版本：**0.1.4**；最低目标版本：**Blender 3.6**。0.1.4 已在 Blender 5.2.2 LTS 中实测：真实 RNA 测试、ZIP 安装两轮启停、侧栏面板、悬停提示、搜索、Ctrl+F1 与右键说明均通过；Blender 3.6–4.x 尚未在本版实机复测。详细证据与范围见 [VALIDATION.md](VALIDATION.md)。
+本项目借鉴 ZBrush 学习指南的中文功能说明思路，针对 Blender 的界面与 Python API 重新实现。版本：**0.1.5**；最低目标版本：**Blender 3.6**。0.1.5 已在 Blender 5.2.2 LTS 中实测：真实 RNA 测试、ZIP 安装两轮启停，以及界面里 Ctrl+F1 识别命令按钮与属性均通过；Blender 3.6–4.x 尚未在本版实机复测。详细证据与范围见 [VALIDATION.md](VALIDATION.md)。
 
 ## 使用
 
@@ -13,23 +13,23 @@
 
 中文悬停提示只作用于本插件面板的按钮。原生 Blender 控件有两种查法：
 
-- **原生属性**（数值框、勾选框、下拉框，例如缩放、倒角宽度、渲染引擎）：鼠标指着它按 **Ctrl+F1**，直接弹出中文说明。
-- **按钮和菜单命令**：在它上面右键，选择 **说明此控件**。Blender 只在右键菜单里提供命令按钮的身份，快捷键拿不到，所以命令仍用右键。
+- **属性和命令按钮**（数值框、勾选框、下拉框，以及面板、标题栏里的按钮，例如缩放、播放、形态键的“+”）：鼠标指着它按 **Ctrl+F1**，直接弹出中文说明。插件借用 Blender 自带的“复制 Python 命令”读出按钮是哪个操作，读完立即把剪贴板里的文字恢复原样，不会执行该操作。
+- **下拉菜单里的命令**（如“物体”菜单中的平滑着色）：菜单打开时 Blender 不把 Ctrl+F1 交给插件，请在菜单项上右键，选择 **说明此控件**。
 
 插件不替换 Blender 的原生工具提示。
 
-知识库中的快捷键示例以 Blender 默认键位方案为参考；行业兼容键位、自定义键位、操作模式、编辑器和 Blender 版本可能改变按键与可用功能。请结合当前界面核对。插件只在“用户界面（User Interface）”键位中注册 Ctrl+F1（默认键位中未被占用），在 3D 视图主区域不生效；可在 **偏好设置 > 键位映射** 中搜索“说明鼠标下的属性”修改或停用。
+知识库中的快捷键示例以 Blender 默认键位方案为参考；行业兼容键位、自定义键位、操作模式、编辑器和 Blender 版本可能改变按键与可用功能。请结合当前界面核对。插件只在“用户界面（User Interface）”键位中注册 Ctrl+F1（默认键位中未被占用），在 3D 视图主区域不生效；可在 **偏好设置 > 键位映射** 中搜索“说明鼠标下的控件”修改或停用。
 
 ## 安装
 
-从 [v0.1.4 发布页](https://github.com/regdiliKUN/blender-learning-guide/releases/tag/v0.1.4) 下载 **[`blender-learning-guide-0.1.4.zip`](https://github.com/regdiliKUN/blender-learning-guide/releases/download/v0.1.4/blender-learning-guide-0.1.4.zip)**。它是传统 add-on 安装包，ZIP 顶层为 `blender_learning_guide/`，以其中的 `__init__.py` 作为插件入口；没有 `blender_manifest.toml`，不属于 Blender 扩展平台的 Extension 包。无需额外安装 Python 或运行安装脚本。
+从 [v0.1.5 发布页](https://github.com/regdiliKUN/blender-learning-guide/releases/tag/v0.1.5) 下载 **[`blender-learning-guide-0.1.5.zip`](https://github.com/regdiliKUN/blender-learning-guide/releases/download/v0.1.5/blender-learning-guide-0.1.5.zip)**。它是传统 add-on 安装包，ZIP 顶层为 `blender_learning_guide/`，以其中的 `__init__.py` 作为插件入口；没有 `blender_manifest.toml`，不属于 Blender 扩展平台的 Extension 包。无需额外安装 Python 或运行安装脚本。
 
 请使用发布的插件 ZIP。GitHub 自动生成的 **Source code (zip)** 是源码快照，目录结构可能不适合直接安装。
 
 ### Blender 3.6–4.1
 
 1. 打开 **编辑 > 偏好设置 > 插件**，点击 **安装…（Install…）**。
-2. 选择 `blender-learning-guide-0.1.4.zip`。
+2. 选择 `blender-learning-guide-0.1.5.zip`。
 3. 勾选 **Blender Learning Guide（中文学习指南）** 启用插件。
 4. 回到 3D 视图，按 `N` 并打开“学习指南”标签。
 
@@ -48,7 +48,7 @@
 - **看不到面板**：确认插件已启用，并且当前编辑器是 3D 视图；将鼠标放在该视图内按 `N`。
 - **没有悬停提示**：检查偏好设置中的工具提示选项，并将鼠标放在学习指南面板的功能按钮上。
 - **没有“说明此控件”**：不是每种界面元素都会提供按钮上下文菜单。插件只在 Blender 提供 `UI_MT_button_context_menu` 时注册此入口；仍可在侧栏搜索功能。
-- **说明没有专门翻译**：72 项知识库只覆盖部分功能。未收录的控件会显示内置描述，不代表已经提供完整中文教程。
+- **说明没有专门翻译**：93 项知识库只覆盖部分功能。未收录的控件会显示内置描述，不代表已经提供完整中文教程。
 - **移动、旋转或缩放显示内置说明**：对应教程只匹配 3D 视图的物体模式和网格编辑模式；其他模式或无法读取原控件参数时使用内置说明。
 - **点按钮没有执行建模操作**：面板按钮用于打开学习说明；请按说明在 Blender 对应工具中操作。
 
