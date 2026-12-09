@@ -122,7 +122,7 @@ def main():
         "real_blender_rna_5_2_2": "PASS (tests/test_blender.py, isolated factory startup)",
         "real_blender_zip_install_5_2_2": "PASS (tests/test_install_blender.py, two enable/disable cycles)",
         "interactive_ui_5_2_2": "PASS (Ctrl+F1 on command buttons and properties, clipboard restored; Mesa llvmpipe in a VM)",
-        "real_blender_3_6_to_4_x": "NOT RUN for 0.1.5",
+        "real_blender_3_6_20": "PASS (RNA + ZIP install)", "real_blender_4_2_9": "PASS (RNA + ZIP install)",
     }
     report.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(record, ensure_ascii=False, indent=2))

@@ -2,7 +2,7 @@
 
 一个帮助中文用户学习 Blender 常用功能的插件。当前知识库包含 93 项，覆盖基础操作、网格编辑、雕刻、修改器、物体与数据、视图与选择、材质与渲染、动画与绑定。
 
-本项目借鉴 ZBrush 学习指南的中文功能说明思路，针对 Blender 的界面与 Python API 重新实现。版本：**0.1.5**；最低目标版本：**Blender 3.6**。0.1.5 已在 Blender 5.2.2 LTS 中实测：真实 RNA 测试、ZIP 安装两轮启停，以及界面里 Ctrl+F1 识别命令按钮与属性均通过；Blender 3.6–4.x 尚未在本版实机复测。详细证据与范围见 [VALIDATION.md](VALIDATION.md)。
+本项目借鉴 ZBrush 学习指南的中文功能说明思路，针对 Blender 的界面与 Python API 重新实现。版本：**0.1.5**；最低目标版本：**Blender 3.6**。0.1.5 已在 Blender 3.6.20、4.2.9 LTS、5.2.2 LTS 中通过真实 RNA 测试和 ZIP 安装两轮启停；在 5.2.2 中实测了界面（侧栏面板、搜索、悬停、弹窗、Ctrl+F1、右键说明）。详细证据与范围见 [VALIDATION.md](VALIDATION.md)。
 
 ## 使用
 
