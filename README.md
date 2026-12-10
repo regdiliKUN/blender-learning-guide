@@ -1,3 +1,5 @@
+**简体中文** | [English](README.en.md) | [日本語](README.ja.md)
+
 # Blender 学习指南（Blender Learning Guide）
 
 一个帮助中文用户学习 Blender 常用功能的插件。当前知识库包含 93 项，覆盖基础操作、网格编辑、雕刻、修改器、物体与数据、视图与选择、材质与渲染、动画与绑定。
